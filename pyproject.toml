@@ -1,0 +1,22 @@
+[project]
+name = "plumbline"
+version = "0.1.0"
+description = "Local API workbench built with Patera"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29.0",
+    "patera-database>=0.18.0",
+    "patera-desktop>=0.18.0",
+    "patera-migrate>=0.18.0",
+    "patera[dev]>=0.128.0",
+]
+
+[dependency-groups]
+dev = [
+    "patera[testing]>=0.128.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

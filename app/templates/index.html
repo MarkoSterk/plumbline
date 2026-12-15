@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ title }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='plumbline.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Saved work">
+      <header class="brand">
+        <img src="{{ url_for('static', filename='plumbline.svg') }}" alt="" width="20" height="20">
+        <h1>{{ title }}</h1>
+        <button type="button" class="button quiet" id="import">Import</button>
+        <button type="button" class="button quiet" id="export">Export</button>
+      </header>
+      <button type="button" class="workspace-button" id="workspace" aria-haspopup="menu" title="Change workspace"></button>
+      <div class="segments" role="tablist" aria-label="Sidebar" id="side-tabs"></div>
+      <div class="side-body" id="side-body"></div>
+    </aside>
+    <main class="workbench">
+      <div class="strip">
+        <div class="tabs" id="tabs"></div>
+        <button type="button" class="icon-button" id="new-tab" aria-label="New request" title="New request">+</button>
+        <label class="environment-picker">
+          <span>Environment</span>
+          <select id="environment"></select>
+        </label>
+      </div>
+      <div class="editor" id="editor"></div>
+    </main>
+    <div class="notices" id="notices" role="status" aria-live="polite"></div>
+    <script type="application/json" id="choices">{{ {"sources": sources, "operators": operators} | tojson }}</script>
+  </body>
+</html>
