@@ -8,7 +8,7 @@ from app.exceptions.missing_item import MissingItem
 from app.models import HistoryEntry
 from app.repositories.history_repository import HistoryRepository
 from app.repositories.requests_repository import RequestsRepository
-from app.schemas.exchange import BodyEncoding, SendInput, SendResult
+from app.schemas.exchange import BodyEncoding, ScriptReport, SendInput, SendResult
 from app.schemas.history import HistoryQuery, HistorySummary
 from app.utils.clock import Clock
 
@@ -84,6 +84,12 @@ class HistoryService(Service["App", HistoryConfig]):
         if entry is None:
             raise MissingItem("history entry", entry_id)
         return entry
+
+    async def set_tests(self, entry_id: int, report: ScriptReport) -> None:
+        """Adds what test code found that ran outside of the server."""
+        entry = await self.get(entry_id)
+        entry.result = {**entry.result, "tests": report.model_dump(mode="json")}
+        await self.history.flush()
 
     async def delete(self, entry_id: int) -> None:
         await self.history.delete(await self.get(entry_id))

@@ -38,6 +38,7 @@ export class Tabs {
 
   /** Reopens the tabs of last time, without those whose item is gone. */
   restore() {
+    this.tabs.forEach(Drafts.complete);
     const exists = {
       request: (tab) => !tab.request_id || this.store.requests.some((item) => item.id === tab.request_id),
       environment: (tab) => this.store.environments.some((item) => item.id === tab.item_id),

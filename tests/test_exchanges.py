@@ -22,7 +22,7 @@ async def test_query_headers_and_custom_method(client, target):
     )
     echo = ApiSteps.echoed(result)
     assert echo["method"] == "PURGE"
-    assert echo["path"] == "/echo?a=1&q=x%20y%26z%2B%C3%BC&kept=%20"
+    assert echo["path"] == "/echo?a=1&q=x%20y%26z+%C3%BC&kept=%20"
     assert echo["headers"]["x-test"] == "yes"
     assert result["response"]["status"] == HttpStatus.OK
     assert result["timing"]["wait"] > 0

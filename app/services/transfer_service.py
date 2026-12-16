@@ -78,6 +78,7 @@ class TransferService(Service["App"]):
     ) -> ImportResult:
         node, warnings = PostmanReader.collection(content)
         await self._drop_unknown_files(node.children, warnings)
+        self._pause_python_tests(node.children, warnings)
         collection = await self.tree.store(node, workspace_id)
         return ImportResult(
             kind=ImportKind.COLLECTION,
@@ -105,6 +106,20 @@ class TransferService(Service["App"]):
                     warnings.append(
                         f"Attach the file for {field.key!r} in {node.name!r} again."
                     )
+
+    def _pause_python_tests(
+        self, nodes: list[FolderNode | RequestNode], warnings: list[str]
+    ) -> None:
+        """Code from a file must not run on this computer before someone read it."""
+        for node in nodes:
+            if isinstance(node, FolderNode):
+                self._pause_python_tests(node.children, warnings)
+            elif node.draft.tests.enabled and node.draft.tests.python.strip():
+                node.draft.tests.enabled = False
+                warnings.append(
+                    f"The tests of {node.name!r} are turned off, because they contain "
+                    "Python code. Read it, then turn them on in the Tests tab."
+                )
 
     async def _import_environment(
         self, content: dict[str, Any], workspace_id: int

@@ -20,6 +20,7 @@ from app.schemas.exchange import (
     SentRequest,
 )
 from app.utils.body_text import BodyText
+from app.utils.local_transport import LocalTransport
 
 from .http_sender_config import HttpSenderConfig
 
@@ -66,9 +67,11 @@ class HttpSender(Service["App", HttpSenderConfig]):
 
     def _client(self, prepared: PreparedRequest) -> httpx.AsyncClient:
         options = prepared.options
+        verify = self._verified_context() if options.verify_tls else False
         return httpx.AsyncClient(
             cookies=self._cookies if options.use_cookies else CookieJar(),
-            verify=self._verified_context() if options.verify_tls else False,
+            verify=verify,
+            mounts={LocalTransport.PATTERN: LocalTransport(verify=verify)},
             follow_redirects=options.follow_redirects,
             trust_env=self.configs.USE_SYSTEM_PROXY,
             headers={"User-Agent": self.configs.USER_AGENT},

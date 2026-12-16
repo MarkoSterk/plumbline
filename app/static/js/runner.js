@@ -1,5 +1,6 @@
 import { Api } from "./api.js";
 import { Dom } from "./dom.js";
+import { Exchange } from "./exchange.js";
 import { Notices } from "./notices.js";
 
 /** Sends the saved requests of a collection or folder one after another. */
@@ -96,7 +97,7 @@ export class Runner {
     let problem = "";
     try {
       const saved = await Api.get(`requests/${request.id}`);
-      result = await Api.post("exchanges", {
+      result = await Exchange.send({
         run_id: this.runId, workspace_id: this.workspaceId, request_id: request.id, draft: saved.draft, environment_id: this.store.environmentId,
         collection_id: saved.collection_id, folder_id: saved.folder_id,
       });
@@ -105,20 +106,21 @@ export class Runner {
       problem = error.message;
     }
     this.runId = null;
-    const failedChecks = result?.checks.filter((check) => !check.passed) ?? [];
+    const checks = result ? Exchange.checks(result) : [];
+    const failedChecks = checks.filter((check) => !check.passed);
     const failedCaptures = result?.captured.filter((item) => item.error) ?? [];
     const ok = !problem && !failedChecks.length && !failedCaptures.length;
     totals.sent += 1;
     totals.failed += ok ? 0 : 1;
-    totals.checks += result?.checks.length ?? 0;
-    totals.passedChecks += (result?.checks.length ?? 0) - failedChecks.length;
+    totals.checks += checks.length;
+    totals.passedChecks += checks.length - failedChecks.length;
     totals.ms += result?.duration_ms ?? 0;
     row.classList.add(ok ? "passed" : "not-passed");
     outcome.textContent = problem || [
       result.response.status, Dom.formatMs(result.duration_ms),
-      result.checks.length ? `${result.checks.length - failedChecks.length}/${result.checks.length} checks` : "",
+      checks.length ? `${checks.length - failedChecks.length}/${checks.length} checks` : "",
     ].filter(Boolean).join("  ");
-    for (const check of failedChecks) row.append(Dom.h("p", { class: "run-detail" }, `${check.label}. Got: ${check.actual}`));
+    for (const check of failedChecks) row.append(Dom.h("p", { class: "run-detail" }, result.checks.includes(check) ? `${check.label}. Got: ${check.actual}` : `${check.label}: ${check.actual}`));
     for (const item of failedCaptures) row.append(Dom.h("p", { class: "run-detail" }, `${item.variable} was not captured: ${item.error}`));
     if (result?.history_id) {
       row.append(Dom.iconButton("↗", `Open ${request.name} with this response`, () => this.tabs.openHistory(result.history_id), { class: "icon-button" }));

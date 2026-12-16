@@ -5,15 +5,19 @@ from patera.controller import (
     Controller,
     Descriptor,
     QueryParams,
+    RequestBody,
+    consumes,
     delete,
     get,
     open_api_docs,
     path,
     produces,
+    put,
 )
 from patera.database.sql import transactional
 from patera.injectable import Inject
 
+from app.schemas.exchange import ScriptReport
 from app.schemas.history import (
     HistoryDetail,
     HistoryPlace,
@@ -49,6 +53,23 @@ class HistoryController(Controller["App"]):
     async def read(self, req: Request, entry_id: int) -> Response[HistoryDetail]:
         entry = await self.history.get(entry_id)
         return req.res.json(HistoryDetail.model_validate(entry))
+
+    @put("/<int:entry_id>/tests")
+    @transactional
+    @consumes(MediaType.APPLICATION_JSON)
+    @produces(MediaType.NO_CONTENT, HttpStatus.NO_CONTENT)
+    @open_api_docs(
+        Descriptor(HttpStatus.BAD_REQUEST, "Malformed JSON body"),
+        Descriptor(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Expected a JSON body"),
+        Descriptor(HttpStatus.UNPROCESSABLE_ENTITY, "Invalid report"),
+        Descriptor(HttpStatus.NOT_FOUND, "No such entry"),
+    )
+    async def set_tests(
+        self, req: Request, entry_id: int, data: RequestBody[ScriptReport]
+    ) -> Response:
+        """Keeps the results of JavaScript tests, which run in the window."""
+        await self.history.set_tests(entry_id, data)
+        return req.res.no_content()
 
     @delete("/<int:entry_id>")
     @transactional

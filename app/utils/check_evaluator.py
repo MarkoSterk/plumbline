@@ -1,4 +1,5 @@
 import re
+from decimal import Decimal, InvalidOperation
 
 from app.schemas.draft import Check, CheckOperator
 from app.schemas.exchange import CheckResult, SendResult
@@ -8,6 +9,8 @@ from .response_values import ResponseValues
 
 class CheckEvaluator:
     """Decides whether a response meets a check."""
+
+    _NUMBER = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?", re.ASCII)
 
     @staticmethod
     def label(check: Check, expected: str) -> str:
@@ -72,8 +75,12 @@ class CheckEvaluator:
         return left is not None and left == CheckEvaluator.number(expected)
 
     @staticmethod
-    def number(text: str) -> float | None:
+    def number(text: str) -> Decimal | None:
+        """Exact, so that long ids with a small difference are not the same."""
+        text = text.strip()
+        if not CheckEvaluator._NUMBER.fullmatch(text):
+            return None
         try:
-            return float(text)
-        except ValueError:
+            return Decimal(text)
+        except InvalidOperation:
             return None

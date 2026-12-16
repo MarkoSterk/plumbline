@@ -4,10 +4,12 @@ import { BodyForm } from "./body_form.js";
 import { Dialogs } from "./dialogs.js";
 import { Dom } from "./dom.js";
 import { Drafts } from "./drafts.js";
+import { Exchange } from "./exchange.js";
 import { Notices } from "./notices.js";
 import { PlumbLine } from "./plumb_line.js";
 import { ResponseView } from "./response_view.js";
 import { RowTable } from "./row_table.js";
+import { TestsForm } from "./tests_form.js";
 
 /** Edits and sends one request. */
 export class RequestEditor {
@@ -118,7 +120,9 @@ export class RequestEditor {
       ["params", "Query", count(draft.params, "key")], ["headers", "Headers", count(draft.headers, "key")],
       ["auth", "Credentials", ["none", "inherit"].includes(draft.auth.type) ? "" : "●"],
       ["body", "Body", draft.body.mode === "none" ? "" : "●"],
-      ["checks", "Checks", count(draft.checks)], ["captures", "Capture", count(draft.captures, "variable")],
+      ["checks", "Checks", count(draft.checks)],
+      ["tests", "Tests", draft.tests.enabled && draft.tests[draft.tests.language].trim() ? "●" : ""],
+      ["captures", "Capture", count(draft.captures, "variable")],
       ["options", "Options", ""],
     ];
     this.sectionTabs.replaceChildren(...sections.map(([key, label, mark]) => Dom.h("button", {
@@ -137,6 +141,7 @@ export class RequestEditor {
       body: () => new BodyForm(draft.body, changed).element,
       checks: () => Dom.h("div", {}, this.checksTable().element, Dom.h("p", { class: "hint padded" }, "Checks run after every send and in collection runs. A JSON value is named like data.items[0].id.")),
       captures: () => Dom.h("div", {}, this.capturesTable().element, Dom.h("p", { class: "hint padded" }, "Captured values are stored as variables, for example a token from a login that later requests use as {{token}}.")),
+      tests: () => new TestsForm(draft.tests, changed).element,
       options: () => this.options(),
     }[this.section]();
     this.sectionBody.replaceChildren(content);
@@ -209,7 +214,7 @@ export class RequestEditor {
   /** A pasted cURL command fills in the whole request. */
   async pasteCurl(event) {
     const text = event.clipboardData.getData("text");
-    if (!/^\s*(\$\s*)?curl\s/.test(text)) return;
+    if (!/^\s*(\$\s*)?curl(\.exe)?\s/.test(text)) return;
     event.preventDefault();
     const result = await Notices.attempt(() => Api.post("imports", { workspace_id: this.workspaceId, content: text }));
     if (!result?.draft) return;
@@ -228,7 +233,7 @@ export class RequestEditor {
     this.sendButton.classList.add("running");
     this.line.swing();
     this.response.waiting(() => this.cancel());
-    const result = await Notices.attempt(() => Api.post("exchanges", { ...this.context(), run_id: runId, request_id: this.tab.request_id ?? null }));
+    const result = await Notices.attempt(() => Exchange.send({ ...this.context(), run_id: runId, request_id: this.tab.request_id ?? null }));
     this.runId = null;
     this.sendButton.textContent = "Send";
     this.sendButton.classList.remove("running");

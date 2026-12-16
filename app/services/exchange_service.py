@@ -7,6 +7,8 @@ from patera.injectable import Inject
 from app.domain.exchange_places import ExchangePlaces
 from app.domain.prepared_request import PreparedRequest
 from app.exceptions.invalid_draft import InvalidDraft
+from app.repositories.workspaces_repository import WorkspacesRepository
+from app.schemas.draft import ScriptLanguage
 from app.schemas.exchange import (
     CapturedValue,
     SendError,
@@ -20,6 +22,7 @@ from app.utils.response_values import ResponseValues
 
 from .history_service import HistoryService
 from .http_sender import HttpSender
+from .python_tests_service import PythonTestsService
 from .request_composer import RequestComposer
 from .variables_service import VariablesService
 
@@ -34,6 +37,8 @@ class ExchangeService(Service["App"]):
     sender: Inject[HttpSender]
     variables: Inject[VariablesService]
     history: Inject[HistoryService]
+    python: Inject[PythonTestsService]
+    workspaces: Inject[WorkspacesRepository]
 
     def init(self) -> None:
         #: Exchanges in progress by run id, for cancelling them.
@@ -51,6 +56,7 @@ class ExchangeService(Service["App"]):
 
         result = await self._run(data.run_id, prepared)
 
+        await self._test(data, result)
         # Read again: other requests may have changed things in the meantime.
         places = await self._refreshed(data, places)
         self._check(data, places, result)
@@ -88,7 +94,8 @@ class ExchangeService(Service["App"]):
     async def _refreshed(
         self, data: SendInput, places: ExchangePlaces
     ) -> ExchangePlaces:
-        self.history.history.session.expire_all()
+        await self.workspaces.lock(data.workspace_id)
+        self.workspaces.session.expire_all()
         return await self.variables.places(data)
 
     def _check(
@@ -100,6 +107,17 @@ class ExchangeService(Service["App"]):
             for check in data.draft.checks
             if check.enabled
         ]
+
+    async def _test(self, data: SendInput, result: SendResult) -> None:
+        """Runs Python test code. JavaScript is left to the window's sandbox."""
+        tests = data.draft.tests
+        if (
+            tests.enabled
+            and tests.language is ScriptLanguage.PYTHON
+            and tests.python.strip()
+            and result.response is not None
+        ):
+            result.tests = await self.python.run(tests.python, result)
 
     async def _capture(
         self, data: SendInput, places: ExchangePlaces, result: SendResult

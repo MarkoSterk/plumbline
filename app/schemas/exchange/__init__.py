@@ -5,6 +5,8 @@ from .exchange_context import ExchangeContext
 from .header_pair import HeaderPair
 from .received_response import ReceivedResponse
 from .redirect_hop import RedirectHop
+from .script_input import ScriptInput
+from .script_report import ScriptReport
 from .send_error import SendError
 from .send_error_kind import SendErrorKind
 from .send_input import SendInput
@@ -20,6 +22,8 @@ __all__ = [
     "HeaderPair",
     "ReceivedResponse",
     "RedirectHop",
+    "ScriptInput",
+    "ScriptReport",
     "SendError",
     "SendErrorKind",
     "SendInput",

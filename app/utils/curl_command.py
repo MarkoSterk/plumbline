@@ -22,7 +22,8 @@ class CurlCommand:
     """Reads a cURL command, such as one copied from browser developer tools."""
 
     _ANSI_QUOTED = re.compile(r"\$'((?:[^'\\]|\\.)*)'", re.DOTALL)
-    _SHORT_WITH_VALUE = "XHdFubAeoTmxcw"
+    _SHORT_WITH_VALUE = "XHdFubAeoTmxcwCDEKPQrtUyYz"
+    _CMD = re.compile(r"\s\^(?:\"|\r?\n)")
     _LONG_WITH_VALUE = {
         "--request": "X",
         "--header": "H",
@@ -51,14 +52,73 @@ class CurlCommand:
         "--cacert": "",
         "--retry": "",
         "--resolve": "",
+        "--range": "r",
+        "--oauth2-bearer": "bearer",
     }
+    #: Options whose value must not be taken for the URL, but has no use here.
+    _IGNORED_WITH_VALUE = frozenset(
+        """
+        --abstract-unix-socket --alt-svc --aws-sigv4 --capath --cert-type
+        --ciphers --config --connect-to --continue-at --create-file-mode
+        --crlfile --curves --delegation --dns-interface --dns-ipv4-addr
+        --dns-ipv6-addr --dns-servers --doh-url --dump-header --ech --egd-file
+        --engine --etag-compare --etag-save --expect100-timeout --ftp-account
+        --ftp-alternative-to-user --ftp-method --ftp-port --ftp-ssl-ccc-mode
+        --happy-eyeballs-timeout-ms --haproxy-clientip --hostpubmd5
+        --hostpubsha256 --hsts --interface --ip-tos --ipfs-gateway
+        --keepalive-cnt --keepalive-time --key-type --knownhosts --krb
+        --libcurl --limit-rate --local-port --login-options --mail-auth
+        --mail-from --mail-rcpt --max-filesize --max-redirs --netrc-file
+        --noproxy --output-dir --parallel-max --parallel-max-host --pass
+        --pinnedpubkey --preproxy --proto --proto-default --proto-redir
+        --proxy-cacert --proxy-capath --proxy-cert --proxy-cert-type
+        --proxy-ciphers --proxy-crlfile --proxy-header --proxy-key
+        --proxy-key-type --proxy-pass --proxy-pinnedpubkey
+        --proxy-service-name --proxy-tls13-ciphers --proxy-tlsauthtype
+        --proxy-tlspassword --proxy-tlsuser --proxy-user --proxy1.0 --pubkey
+        --quote --random-file --rate --request-target --retry-delay
+        --retry-max-time --sasl-authzid --service-name --sigalgs --socks4
+        --socks4a --socks5 --socks5-gssapi-service --socks5-hostname
+        --speed-limit --speed-time --ssl-sessions --stderr --telnet-option
+        --tftp-blksize --time-cond --tls-max --tls13-ciphers --tlsauthtype
+        --tlspassword --tlsuser --trace --trace-ascii --trace-config
+        --unix-socket --upload-flags --url-query --variable --vlan-priority
+        """.split()
+    )
 
     @staticmethod
     def looks_like(text: str) -> bool:
         return re.match(r"\s*(\$\s*)?curl(\.exe)?\s", text) is not None
 
     @staticmethod
+    def from_cmd(text: str) -> str:
+        """Takes away the ``^`` escapes of the Windows command prompt."""
+        found: list[str] = []
+        quoted = False
+        position = 0
+        while position < len(text):
+            char = text[position]
+            position += 1
+            if char == "^" and not quoted:
+                # An escaped line end joins the lines; what follows is literal.
+                position += len(re.match(r"(\r?\n)?", text[position:]).group())
+                found.append(text[position : position + 1])
+                position += 1
+                continue
+            if char == '"':
+                quoted = not quoted
+            found.append(char)
+        return "".join(found)
+
+    @staticmethod
     def words(text: str) -> list[str]:
+        if CurlCommand._CMD.search(text) and not re.search(r"\\\r?\n", text):
+            try:
+                return shlex.split(CurlCommand.from_cmd(text.strip()))
+            except ValueError as error:
+                raise InvalidImport(
+                    f"The cURL command cannot be read: {error}"
+                ) from None
         text = re.sub(r"\\\r?\n", " ", text.strip().removeprefix("$ "))
 
         def unescape(match: re.Match[str]) -> str:
@@ -84,6 +144,9 @@ class CurlCommand:
                 if name in CurlCommand._LONG_WITH_VALUE:
                     value = value if has_value else next(rest, "")
                     found.append((CurlCommand._LONG_WITH_VALUE[name], value))
+                elif name in CurlCommand._IGNORED_WITH_VALUE:
+                    if not has_value:
+                        next(rest, "")
                 else:
                     found.append((word, ""))
             elif word.startswith("-") and len(word) > 1:
@@ -147,7 +210,7 @@ class CurlCommand:
                     name, equals, content = value.partition("=")
                     if not equals:
                         name, content = "", name
-                    encoded = UrlText.encode(content)
+                    encoded = UrlText.encode(UrlText.literal(content))
                     data.append(f"{name}={encoded}" if name else encoded)
                 case "F" | "form-string":
                     name, _, content = value.partition("=")
@@ -163,6 +226,10 @@ class CurlCommand:
                     auth = AuthConfig(
                         type=AuthType.BASIC, username=username, password=password
                     )
+                case "bearer":
+                    auth = AuthConfig(type=AuthType.BEARER, token=value)
+                case "r":
+                    headers.append(KeyValue(key="Range", value=f"bytes={value}"))
                 case "T":
                     warnings.append(f"The body file {value} was left out.")
                 case "k" | "--insecure":

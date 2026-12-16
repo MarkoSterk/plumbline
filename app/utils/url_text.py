@@ -12,11 +12,19 @@ class UrlText:
 
     @staticmethod
     def encode(text: str) -> str:
-        """Percent-encodes a query part, keeping ``%20``-style escapes in it."""
+        """
+        Percent-encodes a query part, keeping ``%20``-style escapes and ``+`` in
+        it: in a URL someone typed, ``+`` already has a meaning.
+        """
         return "".join(
-            piece if UrlText._ESCAPE.fullmatch(piece) else quote(piece, "/:;,@!$'()*~")
+            piece if UrlText._ESCAPE.fullmatch(piece) else quote(piece, "/:;,@!$'()*~+")
             for piece in UrlText._ESCAPE.split(text)
         )
+
+    @staticmethod
+    def literal(value: str) -> str:
+        """A value, not typed as part of a URL, whose ``+`` must arrive as one."""
+        return value.replace("+", "%2B")
 
     @staticmethod
     def with_scheme(url: str) -> str:

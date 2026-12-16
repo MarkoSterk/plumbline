@@ -11,6 +11,8 @@ from .key_placement import KeyPlacement
 from .key_value import KeyValue
 from .request_draft import RequestDraft
 from .request_options import RequestOptions
+from .script_language import ScriptLanguage
+from .script_tests import ScriptTests
 from .value_source import ValueSource
 from .variable_scope_name import VariableScopeName
 
@@ -28,6 +30,8 @@ __all__ = [
     "KeyValue",
     "RequestDraft",
     "RequestOptions",
+    "ScriptLanguage",
+    "ScriptTests",
     "ValueSource",
     "VariableScopeName",
 ]

@@ -72,7 +72,7 @@ export class Dom {
     return input;
   }
 
-  /** A code field: Tab indents, Escape first lets Tab leave the field. */
+  /** A code field: Tab indents, Escape first lets Tab leave the field, and a new line keeps the indentation. */
   static code(value, oninput, properties = {}) {
     let leaving = false;
     const area = Dom.h("textarea", {
@@ -85,6 +85,12 @@ export class Dom {
           event.preventDefault();
           area.setRangeText("  ", area.selectionStart, area.selectionEnd, "end");
           oninput(area.value);
+        } else if (event.key === "Enter" && !event.ctrlKey && !event.metaKey && !event.isComposing) {
+          const line = area.value.slice(0, area.selectionStart).split("\n").pop();
+          const [indent] = line.match(/^[ \t]*/);
+          if (!indent) return;
+          event.preventDefault();
+          document.execCommand("insertText", false, `\n${indent}`); // Can be undone, unlike setRangeText.
         }
       },
     });

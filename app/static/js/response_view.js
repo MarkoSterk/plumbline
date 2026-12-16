@@ -1,4 +1,5 @@
 import { Dom } from "./dom.js";
+import { Exchange } from "./exchange.js";
 import { JsonView } from "./json_view.js";
 import { Notices } from "./notices.js";
 
@@ -15,7 +16,7 @@ export class ResponseView {
     this.result = null;
     this.element.replaceChildren(Dom.h("div", { class: "blank-state" },
       Dom.h("p", {}, "Send the request to see its response here."),
-      Dom.h("p", { class: "hint" }, "⌘ Return sends, ⌘ S saves.")));
+      Dom.h("p", { class: "hint" }, /Mac|iP/.test(navigator.platform) ? "⌘ Return sends, ⌘ S saves." : "Ctrl+Enter sends, Ctrl+S saves.")));
   }
 
   waiting(cancel) {
@@ -41,7 +42,8 @@ export class ResponseView {
   }
 
   draw() {
-    const { response, checks, captured, unresolved } = this.result;
+    const { response, captured, unresolved } = this.result;
+    const checks = Exchange.checks(this.result);
     const passed = checks.filter((check) => check.passed).length;
     const sections = [
       ["body", this.result.error ? "Error" : "Body"],
@@ -171,11 +173,15 @@ export class ResponseView {
   }
 
   checks() {
-    const { checks, captured } = this.result;
+    const { checks, captured, tests } = this.result;
+    const list = (items, prefix) => Dom.h("ul", { class: "check-list" }, items.map((check) => Dom.h("li", { class: check.passed ? "passed" : "not-passed" },
+      Dom.h("b", {}, check.passed ? "Pass" : "Fail"), Dom.h("span", {}, check.label),
+      !check.passed && Dom.h("span", { class: "actual" }, `${prefix}${check.actual}`))));
     return Dom.h("div", { class: "fill scroll padded" },
-      Dom.h("ul", { class: "check-list" }, checks.map((check) => Dom.h("li", { class: check.passed ? "passed" : "not-passed" },
-        Dom.h("b", {}, check.passed ? "Pass" : "Fail"), Dom.h("span", {}, check.label),
-        !check.passed && Dom.h("span", { class: "actual" }, `Got: ${check.actual}`)))),
+      checks.length > 0 && list(checks, "Got: "),
+      tests && Dom.h("h3", {}, "Tests"),
+      tests && list(tests.results, ""),
+      tests?.output && Dom.h("pre", { class: "detail" }, tests.output),
       captured.length > 0 && Dom.h("h3", {}, "Captured values"),
       Dom.h("ul", { class: "check-list" }, captured.map((item) => Dom.h("li", { class: item.error ? "not-passed" : "passed" },
         Dom.h("b", {}, item.error ? "Fail" : "Set"), Dom.h("span", {}, `${item.variable} (${item.scope})`),

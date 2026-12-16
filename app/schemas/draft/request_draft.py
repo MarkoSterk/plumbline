@@ -6,6 +6,7 @@ from .capture import Capture
 from .check import Check
 from .key_value import KeyValue
 from .request_options import RequestOptions
+from .script_tests import ScriptTests
 
 
 class RequestDraft(BaseModel):
@@ -20,4 +21,5 @@ class RequestDraft(BaseModel):
     options: RequestOptions = RequestOptions()
     checks: list[Check] = []
     captures: list[Capture] = []
+    tests: ScriptTests = ScriptTests()
     description: str = ""

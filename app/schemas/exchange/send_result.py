@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from .captured_value import CapturedValue
 from .check_result import CheckResult
 from .received_response import ReceivedResponse
+from .script_report import ScriptReport
 from .send_error import SendError
 from .sent_request import SentRequest
 from .timing import Timing
@@ -18,5 +19,6 @@ class SendResult(BaseModel):
     timing: Timing = Timing()
     unresolved: list[str] = []
     checks: list[CheckResult] = []
+    tests: ScriptReport | None = None
     captured: list[CapturedValue] = []
     history_id: int | None = None

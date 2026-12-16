@@ -46,7 +46,7 @@ class RequestComposer(Service["App"]):
         url = UrlText.with_scheme(scope.resolve(draft.url))
         if not url:
             raise InvalidDraft("Enter a URL first.")
-        url = UrlText.with_query(url, self.pairs(draft.params, scope))
+        url = UrlText.with_query(url, self.query_pairs(draft.params, scope))
 
         prepared = PreparedRequest(
             method=draft.method.upper(),
@@ -66,6 +66,23 @@ class RequestComposer(Service["App"]):
         """The enabled rows with a name, variables filled in."""
         return [
             (scope.resolve(row.key).strip(), scope.resolve(row.value))
+            for row in rows
+            if row.enabled and row.key.strip()
+        ]
+
+    @staticmethod
+    def query_pairs(
+        rows: list[KeyValue], scope: VariableScope
+    ) -> list[tuple[str, str]]:
+        """Like ``pairs``, with a ``+`` from a variable kept apart from a typed one."""
+
+        def fill(text: str) -> str:
+            return scope.PLACEHOLDER.sub(
+                lambda match: UrlText.literal(scope.resolve(match.group())), text
+            )
+
+        return [
+            (fill(row.key).strip(), fill(row.value))
             for row in rows
             if row.enabled and row.key.strip()
         ]
@@ -106,7 +123,9 @@ class RequestComposer(Service["App"]):
                 if not name:
                     raise InvalidDraft("Name the header or parameter of the API key.")
                 if auth.placement is KeyPlacement.QUERY:
-                    prepared.url = UrlText.with_query(prepared.url, [(name, value)])
+                    prepared.url = UrlText.with_query(
+                        prepared.url, [(UrlText.literal(name), UrlText.literal(value))]
+                    )
                     return
             case _:
                 return

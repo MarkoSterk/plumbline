@@ -31,12 +31,13 @@ Run `migrate:migrate` again after pulling new migrations. The app refuses to sta
 - **Collections**: nested folders, drag and drop, and a runner with rounds, pauses and stop at the first failure.
 - **Variables**: `{{name}}` from the environment, the collection or the globals, plus generated values such as `{{$uuid}}`.
 - **Checks and captures**: compare the status, time, headers, body or a JSON value, and store values from a response as variables, for example a login token.
+- **Tests**: Python or JavaScript code that looks at the response after every send and in collection runs. JavaScript runs in a sandbox without network access. Python runs as a program on this computer with your rights, so imported Python tests stay off until you turn them on.
 - **Responses**: formatted, raw and preview views, search, headers, what was really sent, redirects, and the time each phase took.
 - **History, cookies, and code** for cURL, Python and JavaScript.
 - **Import and export** of single collections and environments in the Postman v2.1 format.
 - **Export everything**: the Export button saves a whole workspace, or all of them, in one file. Importing it adds new workspaces and replaces nothing. This file is Plumbline's own format, so use the single exports for Postman.
 
-Not included: JavaScript pre-request and test scripts (an import lists the ones it leaves out), OAuth 2 sign-in flows, WebSocket and gRPC, mock servers, OpenAPI import, and syncing or sharing.
+Not included: Postman's pre-request and test scripts (an import lists the ones it leaves out), OAuth 2 sign-in flows, WebSocket and gRPC, mock servers, OpenAPI import, and syncing or sharing.
 
 ## Data and safety
 

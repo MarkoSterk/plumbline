@@ -8,12 +8,22 @@ export class Drafts {
         urlencoded: [], graphql_query: "", graphql_variables: "", file: null,
       },
       options: { follow_redirects: true, verify_tls: true, use_cookies: true, timeout_seconds: 30 },
-      checks: [], captures: [], description: "",
+      checks: [], captures: [], tests: Drafts.tests(), description: "",
     };
   }
 
   static auth(type) {
     return { type, token: "", username: "", password: "", key: "", value: "", placement: "header" };
+  }
+
+  static tests() { return { language: "python", python: "", javascript: "", enabled: true }; }
+
+  /** Tabs remembered by an earlier version have no tests yet. */
+  static complete(tab) {
+    if (tab.kind !== "request" || tab.draft.tests) return;
+    tab.draft.tests = Drafts.tests();
+    const saved = JSON.parse(tab.saved);
+    if (saved) tab.saved = JSON.stringify({ ...saved, tests: Drafts.tests() });
   }
 
   static pair() { return { key: "", value: "", enabled: true, description: "" }; }
