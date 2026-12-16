@@ -31,6 +31,14 @@ uv run patera cli desktop:package
 
 This builds `dist/desktop/Plumbline/`: `Plumbline.exe` with the `_internal` folder it needs, so move or share the whole folder. Data, logs and an optional `settings.env` are in `%APPDATA%\Plumbline`, and new migrations are applied at the start. Settings for the program are in `desktop.env`, not `.env`. Python code in the Tests tab does not run in the packaged program.
 
+### As a Windows installer
+
+```sh
+uv run patera cli installer:build
+```
+
+This packages the program and builds `dist/installer/PlumblineSetup.exe` from `installer.iss`. It needs [Inno Setup](https://jrsoftware.org/isdl.php). The version comes from `pyproject.toml`: raise it for every release. Running a newer installer updates the program, and uninstalling keeps the data in `%APPDATA%\Plumbline`.
+
 ## What it does
 
 - **Requests**: any method, query parameters, headers, and JSON, text, form, file, URL-encoded and GraphQL bodies. Paste a cURL command into the URL field to fill in a request.
@@ -93,3 +101,7 @@ A workspace can follow a file, for example one that is committed to a repository
 ```sh
 uv run patera test
 ```
+
+## License
+
+[MIT](LICENSE)
