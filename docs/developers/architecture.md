@@ -50,7 +50,7 @@ The database is one SQLite file. Migrations are numbered SQL files in `app/migra
 uv run patera cli migrate:migrate
 ```
 
-`SchemaGuard` compares the database with the migrations at every start. From source, it stops with a message when they differ. The packaged program applies new migrations by itself.
+`SchemaGuard` compares the database with the migrations at every start. From source, it stops with a message when they differ. The packaged program applies new migrations by itself, and first copies the database to `plumbline-before-update-<schema version>.db`. A program that is older than the database refuses to start and says how to continue.
 
 ## Files
 

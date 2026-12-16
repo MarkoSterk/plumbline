@@ -18,7 +18,7 @@ class InstallerBuilder(Service["App"]):
     """Builds the Windows installer with Inno Setup, from the project folder."""
 
     SCRIPT = Path("installer.iss")
-    RESULT = Path("dist") / "installer" / "PlumblineSetup.exe"
+    RESULTS = Path("dist") / "installer"
     PROJECT = Path("pyproject.toml")
 
     desktop: Inject[WorkbenchDesktop]
@@ -34,7 +34,7 @@ class InstallerBuilder(Service["App"]):
         )
         if done.returncode != 0:
             raise RuntimeError(f"Inno Setup failed with exit code {done.returncode}.")
-        return self.RESULT
+        return self.RESULTS / f"PlumblineSetup-{version}.exe"
 
     def compiler(self) -> str:
         """The newest installed Inno Setup, which does not add itself to PATH."""

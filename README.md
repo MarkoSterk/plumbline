@@ -39,7 +39,7 @@ This builds `dist/desktop/Plumbline/`: `Plumbline.exe` with the `_internal` fold
 uv run patera cli installer:build
 ```
 
-This packages the program and builds `dist/installer/PlumblineSetup.exe` from `installer.iss`. It needs [Inno Setup](https://jrsoftware.org/isdl.php). The version comes from `pyproject.toml`: raise it for every release. Running a newer installer updates the program, and uninstalling keeps the data in `%APPDATA%\Plumbline`.
+This packages the program and builds `dist/installer/PlumblineSetup-X.Y.Z.exe` from `installer.iss`. It needs [Inno Setup](https://jrsoftware.org/isdl.php). The version comes from `pyproject.toml`: raise it for every release. Running a newer installer updates the program, and uninstalling keeps the data in `%APPDATA%\Plumbline`.
 
 ## What it does
 

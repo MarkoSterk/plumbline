@@ -83,7 +83,7 @@ CONSOLE = False
 ONE_FILE = False
 # Your own entry script instead of the generated one, which only calls
 # run_in_window(APP_CLASS); for example to prepare something first.
-ENTRY_SCRIPT = None
+ENTRY_SCRIPT = "desktop_main.py"
 # The program's settings file (see "patera cli desktop:env"). It is bundled
 # with the program when it exists, which loads it at every start.
 ENV_FILE = "desktop.env"

@@ -22,6 +22,7 @@ The tests call the HTTP API of Plumbline with `PateraTestClient`. Each one gets 
 | `test_open_api.py` | The import of OpenAPI documents |
 | `test_transfer.py` | Import and export in the Postman format, and cURL |
 | `test_workspace.py`, `test_workspaces.py` | Collections and environments, and several workspaces |
+| `test_schema_guard.py` | Updates of the packaged program, and older versions with newer data |
 | `test_shared_workspaces.py` | Workspaces that follow a file |
 
 There are no automated tests for the interface. Try your changes there by hand, with the [example API](index.md#try-it-with-the-example-api).

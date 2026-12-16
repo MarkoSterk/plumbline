@@ -8,7 +8,7 @@ uv run patera cli desktop:package
 
 This makes the folder `dist/desktop/Plumbline` with `Plumbline.exe` and the folder `_internal`. The program needs both, so always move or copy the whole folder.
 
-The build uses PyInstaller with `desktop.spec`, and the settings in `desktop.env`. PyInstaller cannot see modules that are imported by name, such as database drivers; add them to `HIDDEN_IMPORTS` in `desktop.spec`.
+The build uses PyInstaller with `desktop.spec`, and the settings in `desktop.env`. The program starts with `desktop_main.py`, which shows a message when Plumbline cannot start. PyInstaller cannot see modules that are imported by name, such as database drivers; add them to `HIDDEN_IMPORTS` in `desktop.spec`.
 
 The program differs from running the source in a few ways:
 
@@ -33,10 +33,11 @@ Install [Inno Setup](https://jrsoftware.org/isdl.php) first, then run:
 uv run patera cli installer:build
 ```
 
-This builds the program and then `dist/installer/PlumblineSetup.exe`, as described in `installer.iss`.
+This builds the program and then `dist/installer/PlumblineSetup-X.Y.Z.exe`, with the version in its name, as described in `installer.iss`.
 
 - The version comes from `pyproject.toml`.
 - A newer installer replaces the program in place. Windows recognizes it by the `AppId` in `installer.iss`, so never change that.
+- An older installer asks before it replaces a newer version.
 - Uninstalling leaves the data of the user alone.
 
 ## Release a version
@@ -64,9 +65,9 @@ winget install GitHub.cli
 gh auth login
 ```
 
-Without it, the script opens the filled-in release page and the folder of the installer. Add `PlumblineSetup.exe` there and choose **Publish release**. With it, `-Draft` creates a draft to look at first.
+Without it, the script opens the filled-in release page and the folder of the installer. Add the installer there and choose **Publish release**. With it, `-Draft` creates a draft to look at first.
 
-The [installation page](../guide/install.md) links to the latest release. Pushing `main` also publishes the [documentation](documentation.md#publish) when it changed.
+Every version keeps its tag, release and installer, so users can [install an older one](../guide/install.md#use-an-older-version). Never delete or replace a release: raise the version instead. The [installation page](../guide/install.md) links to the latest release and to the list. Pushing `main` also publishes the [documentation](documentation.md#publish) when it changed.
 
 !!! tip "If PowerShell refuses to run the scripts"
 

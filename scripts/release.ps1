@@ -3,7 +3,7 @@
 Publishes the current version of Plumbline on GitHub.
 .DESCRIPTION
 Checks the repository, builds the installer, asks for confirmation, pushes main and
-creates the release vX.Y.Z with PlumblineSetup.exe.
+creates the release vX.Y.Z with PlumblineSetup-X.Y.Z.exe.
 
 The release is created with the GitHub CLI (winget install GitHub.cli, then
 gh auth login). Without it, the script opens the filled-in release page, and you add
@@ -28,6 +28,7 @@ Push-Location $Root
 try {
     $version = Get-ProjectVersion
     $tag = "v$version"
+    $installer = Get-Installer
 
     # The release must hold exactly what is committed on main.
     if ((git branch --show-current) -ne "main") { throw "Switch to the branch main first." }
@@ -46,9 +47,7 @@ try {
     elseif ($Draft) { throw "-Draft needs the GitHub CLI: winget install GitHub.cli" }
 
     if ($SkipBuild) {
-        if (-not (Test-Path $Installer)) { throw "There is no installer yet. Run without -SkipBuild." }
-        $built = (Get-Item $Installer).VersionInfo.ProductVersion.Trim()
-        if ($built -ne $version) { throw "The installer has version $built, not $version. Run without -SkipBuild." }
+        if (-not (Test-Path $installer)) { throw "There is no installer of $version yet. Run without -SkipBuild." }
     }
     elseif ($DryRun) { Write-Host "> scripts\build.ps1" -ForegroundColor Cyan }
     else {
@@ -66,7 +65,7 @@ try {
     Invoke-Program git push, origin, main -DryRun:$DryRun
 
     if ($gh) {
-        $arguments = "release", "create", $tag, $Installer, "--target", $commit,
+        $arguments = "release", "create", $tag, $installer, "--target", $commit,
             "--title", "Plumbline $version", "--generate-notes"
         if ($Draft) { $arguments += "--draft" }
         Invoke-Program gh $arguments -DryRun:$DryRun
@@ -75,10 +74,10 @@ try {
     $page = "$url/releases/new?tag=$tag&target=main&title=Plumbline%20$version"
     Write-Host "The GitHub CLI is not installed, so the release is finished in the browser:"
     Write-Host "  $page"
-    Write-Host "  Add $Installer, then choose Publish release."
+    Write-Host "  Add $installer, then choose Publish release."
     if (-not $DryRun) {
         Start-Process $page
-        Start-Process explorer.exe "/select,`"$Installer`""
+        Start-Process explorer.exe "/select,`"$installer`""
     }
 }
 finally { Pop-Location }

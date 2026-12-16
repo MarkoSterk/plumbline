@@ -26,6 +26,6 @@ If you run Plumbline from source, the settings are in the file `.env` of the pro
 | `PATERA_HISTORY_SERVICE__MAX_BODY_CHARS` | `500000` | How much of each response the history keeps, in characters |
 | `PATERA_HTTP_SENDER__MAX_RESPONSE_BYTES` | `20971520` | How much of a response is read, in bytes (20 MB) |
 | `PATERA_HTTP_SENDER__USE_SYSTEM_PROXY` | `false` | Whether requests go through the proxy of the system |
-| `PATERA_HTTP_SENDER__USER_AGENT` | `Plumbline/0.2` | The `User-Agent` header, unless a request has its own |
+| `PATERA_HTTP_SENDER__USER_AGENT` | `Plumbline/` and the version | The `User-Agent` header, unless a request has its own |
 | `PATERA_MAX_CONTENT_LENGTH` | `52428800` | The largest request body and import, in bytes (50 MB) |
 | `PATERA_SHARED_WORKSPACES_SERVICE__FILES` | `[]` | Files that workspaces follow, see [Share through a file](shared-files.md) |

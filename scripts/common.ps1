@@ -2,7 +2,6 @@
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$Installer = Join-Path $Root "dist\installer\PlumblineSetup.exe"
 
 # Runs a program and stops the script when it fails. With -DryRun it only shows the command.
 function Invoke-Program {
@@ -21,3 +20,6 @@ function Get-ProjectVersion {
     }
     $Matches[1]
 }
+
+# The installer of the version in pyproject.toml.
+function Get-Installer { Join-Path $Root "dist\installer\PlumblineSetup-$(Get-ProjectVersion).exe" }

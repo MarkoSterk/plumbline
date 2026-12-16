@@ -34,6 +34,10 @@ The installed program cannot run Python tests. Write them in [JavaScript](tests.
 
 The OpenAPI document does not say where the API runs. Enter the address, for example `http://localhost:3000`, as `base_url` in an [environment](openapi.md#variables).
 
+## Plumbline does not start
+
+A message says why. If your data was used by a newer version, see [Use an older version](install.md#use-an-older-version). For anything else, look at the newest lines in `%APPDATA%\Plumbline\logs`.
+
 ## Something else
 
 Look for an existing report, or [write a new one](https://github.com/MarkoSterk/plumbline/issues). Say what you did, what happened and what you expected. The folder `%APPDATA%\Plumbline\logs` may have more details. Remove tokens and passwords before you post anything.
