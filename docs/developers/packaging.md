@@ -41,7 +41,33 @@ This builds the program and then `dist/installer/PlumblineSetup.exe`, as describ
 
 ## Release a version
 
-1. Raise `version` in `pyproject.toml`, and the version in `USER_AGENT` in `.env` and `desktop.env`.
-2. [Run the tests](testing.md).
-3. Build the installer, and try it as an update over the version before.
-4. Create a [release on GitHub](https://github.com/MarkoSterk/plumbline/releases/new) and attach `PlumblineSetup.exe`. The [installation page](../guide/install.md) links to the latest release.
+The PowerShell scripts in `scripts/` do the steps of a release. Run them from the project folder:
+
+```powershell
+scripts\bump-version.ps1 minor
+scripts\release.ps1 -DryRun
+scripts\release.ps1
+```
+
+| Script | What it does |
+| --- | --- |
+| `bump-version.ps1` | Raises the `major`, `minor` or `patch` number (`patch` if you name none), or sets `-Version 1.0.0`. It changes `pyproject.toml`, `uv.lock` and `USER_AGENT` in `.env` and `desktop.env`, and commits these files. |
+| `build.ps1` | [Runs the tests](testing.md) and builds the installer. `-SkipTests` leaves out the tests. |
+| `release.ps1` | Checks that everything is committed on `main` and that the version is new, runs `build.ps1`, and asks before it pushes `main` and creates the release `vX.Y.Z` with the installer. |
+
+`-DryRun` makes the checks and shows the commands, but builds, pushes and publishes nothing. To try the installer as an update over the version before, run `build.ps1` first and then `release.ps1 -SkipBuild`, which publishes the installer you tried.
+
+`release.ps1` creates the release with the [GitHub CLI](https://cli.github.com), with notes that GitHub makes from the changes. Install it once, and sign in:
+
+```powershell
+winget install GitHub.cli
+gh auth login
+```
+
+Without it, the script opens the filled-in release page and the folder of the installer. Add `PlumblineSetup.exe` there and choose **Publish release**. With it, `-Draft` creates a draft to look at first.
+
+The [installation page](../guide/install.md) links to the latest release. Pushing `main` also publishes the [documentation](documentation.md#publish) when it changed.
+
+!!! tip "If PowerShell refuses to run the scripts"
+
+    Allow local scripts for your user once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
