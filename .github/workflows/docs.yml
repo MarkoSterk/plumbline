@@ -1,5 +1,5 @@
-# Builds the documentation and publishes it on GitHub Pages.
-# Needs once: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Builds the documentation and puts the result on the branch gh-pages, which GitHub Pages serves.
+# Needs once: Settings > Pages > Build and deployment > Deploy from a branch: gh-pages, / (root).
 name: Documentation
 on:
   push:
@@ -12,28 +12,30 @@ on:
       - .github/workflows/docs.yml
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/configure-pages@v6
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install --group docs
       - run: zensical build --clean --strict
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-      - uses: actions/deploy-pages@v5
-        id: deployment
+      # The branch holds only the built pages, as one commit that each run replaces.
+      - name: Publish to gh-pages
+        working-directory: site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          touch .nojekyll
+          git init --quiet --initial-branch gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit --quiet --message "Publish the documentation from $GITHUB_SHA"
+          git push --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages

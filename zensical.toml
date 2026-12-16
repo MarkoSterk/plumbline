@@ -1,7 +1,7 @@
 # The documentation site. Preview: uv run --group docs zensical serve
 [project]
 site_name = "Plumbline"
-site_url = "https://markosterk.github.io/plumbline/"
+site_url = "https://plumbline.markosterk.com/"
 site_description = "A local workbench for testing HTTP APIs"
 site_author = "Marko Šterk"
 copyright = "Copyright &copy; 2026 Marko Šterk, MIT license"

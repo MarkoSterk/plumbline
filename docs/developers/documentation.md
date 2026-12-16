@@ -20,9 +20,13 @@ The result is in `site/`, which Git ignores. A new page also needs a line under 
 
 ## Publish
 
-The workflow `.github/workflows/docs.yml` builds the pages and publishes them at <https://markosterk.github.io/plumbline/>. It runs when a push to `main` changes the documentation. You can also start it on GitHub, under **Actions**, **Documentation**, **Run workflow**.
+The workflow `.github/workflows/docs.yml` builds the pages and puts the result on the branch `gh-pages`. GitHub Pages serves that branch at <https://plumbline.markosterk.com/>. The workflow runs when a push to `main` changes the documentation. You can also start it on GitHub, under **Actions**, **Documentation**, **Run workflow**.
 
-GitHub needs one setting for this, once: in the repository, open **Settings**, **Pages**, and under **Build and deployment** set the **Source** to **GitHub Actions**. Without it, the workflow fails.
+Do not edit `gh-pages` by hand: each run replaces everything on it.
+
+GitHub needs one setting for this, once, after the first run has created the branch. In the repository, open **Settings**, **Pages**. Under **Build and deployment**, set the **Source** to **Deploy from a branch**, and choose the branch `gh-pages` and the folder `/ (root)`.
+
+The address comes from `docs/CNAME`, which the build copies to the branch. To change it, change that file, `site_url` in `zensical.toml` and the **Custom domain** in the same settings.
 
 The version of Zensical is fixed in the `docs` group of `pyproject.toml`, so that the same pages come out on every computer.
 
