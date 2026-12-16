@@ -1,0 +1,22 @@
+/* The colours of the application. */
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1f5fbf;
+  --md-primary-fg-color--light: #4a80d0;
+  --md-primary-fg-color--dark: #174a96;
+  --md-typeset-a-color: #1f5fbf;
+  --md-accent-fg-color: #8f6212;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #1f5fbf;
+  --md-primary-fg-color--light: #4a80d0;
+  --md-primary-fg-color--dark: #174a96;
+  --md-typeset-a-color: #7dadf2;
+  --md-accent-fg-color: #dba94b;
+}
+
+/* Screenshots */
+.md-typeset img[src*="assets/images/"] {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+}
