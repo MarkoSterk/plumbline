@@ -18,17 +18,40 @@ uv run --group docs zensical build --clean --strict
 
 The result is in `site/`, which Git ignores. A new page also needs a line under `nav` in `zensical.toml`.
 
+## Versions
+
+Readers choose a version at the top of the site. [mike](https://zensical.org/docs/compatibility/mkdocs/mike/), in the edition for Zensical, builds each one into its own folder on the branch `gh-pages`, which GitHub Pages serves at <https://plumbline.markosterk.com/>:
+
+| Folder | Contents |
+| --- | --- |
+| `dev` | The documentation on `main` |
+| `0.2.0` and so on | The documentation of a release, as it was at its tag |
+| `latest` | A copy of the newest release. The site opens with it. |
+
+On the [installation page](../guide/install.md), the download button leads to the installer of the version shown. The page gets the version from Zensical's macros. They are on only for pages that begin with `render_macros: true`, because elsewhere `{{name}}` stands for a variable of Plumbline.
+
 ## Publish
 
-The workflow `.github/workflows/docs.yml` builds the pages and puts the result on the branch `gh-pages`. GitHub Pages serves that branch at <https://plumbline.markosterk.com/>. The workflow runs when a push to `main` changes the documentation. You can also start it on GitHub, under **Actions**, **Documentation**, **Run workflow**.
+The workflow `.github/workflows/docs.yml` publishes by itself:
 
-Do not edit `gh-pages` by hand: each run replaces everything on it.
+- A push to `main` that changes the documentation updates `dev`. You can also start this on GitHub, under **Actions**, **Documentation**, **Run workflow**.
+- Publishing a [release](packaging.md#release-a-version) adds its version and makes it `latest`. This fails when the release has no installer, because the download button would lead nowhere. Add the installer to the release and run the workflow again.
 
-GitHub needs one setting for this, once, after the first run has created the branch. In the repository, open **Settings**, **Pages**. Under **Build and deployment**, set the **Source** to **Deploy from a branch**, and choose the branch `gh-pages` and the folder `/ (root)`.
+Changes on `main` don't reach a released version. To correct one, check out its tag, change the pages and publish it again:
 
-The address comes from `docs/CNAME`, which the build copies to the branch. To change it, change that file, `site_url` in `zensical.toml` and the **Custom domain** in the same settings.
+```sh
+uv run --group docs mike deploy --push --update-aliases 0.2.0 latest
+```
 
-The version of Zensical is fixed in the `docs` group of `pyproject.toml`, so that the same pages come out on every computer.
+Leave out `--update-aliases` and `latest` when it is not the newest release. To see all versions as they are on your local `gh-pages`, run `uv run --group docs mike serve`.
+
+These files at the top of `gh-pages` are not built, and mike leaves them alone:
+
+- `CNAME` has the address of the site. It must match `site_url` in `zensical.toml` and the **Custom domain** in the repository settings, under **Pages**.
+- `404.html` sends addresses without a version, such as `/guide/install/`, to `latest`. Plumbline 0.2.0 opens such an address in its messages, so keep it.
+- `index.html` opens `latest`. It comes from `mike set-default latest`.
+
+The versions of Zensical and mike are fixed in the `docs` group of `pyproject.toml`, so that the same pages come out on every computer.
 
 ## Pictures
 

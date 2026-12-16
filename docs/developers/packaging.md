@@ -67,7 +67,7 @@ gh auth login
 
 Without it, the script opens the filled-in release page and the folder of the installer. Add the installer there and choose **Publish release**. With it, `-Draft` creates a draft to look at first.
 
-Every version keeps its tag, release and installer, so users can [install an older one](../guide/install.md#use-an-older-version). Never delete or replace a release: raise the version instead. The [installation page](../guide/install.md) links to the latest release and to the list. Pushing `main` also publishes the [documentation](documentation.md#publish) when it changed.
+Every version keeps its tag, release and installer, so users can [install an older one](../guide/install.md#use-an-older-version). Never delete or replace a release: raise the version instead. The release also publishes the [documentation of its version](documentation.md#versions), with a button that downloads `PlumblineSetup-X.Y.Z.exe` from the release. So the installer must be in the release, under exactly this name, when you publish it.
 
 !!! tip "If PowerShell refuses to run the scripts"
 

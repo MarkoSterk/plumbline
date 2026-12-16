@@ -9,6 +9,8 @@ repo_url = "https://github.com/MarkoSterk/plumbline"
 repo_name = "MarkoSterk/plumbline"
 edit_uri = "edit/main/docs/"
 extra_css = ["stylesheets/extra.css"]
+# The list of versions at the top. mike publishes them, see docs/developers/documentation.md.
+extra.version.provider = "mike"
 
 # The first level becomes the tabs at the top: user docs and developer docs stay apart.
 nav = [
@@ -55,6 +57,15 @@ nav = [
     "developers/documentation.md",
   ] },
 ]
+
+# Only pages with "render_macros: true" use macros: elsewhere {{name}} is a variable of Plumbline.
+[project.plugins.macros]
+render_by_default = false
+on_undefined = "strict"
+on_error_fail = true
+
+[project.plugins.mike]
+alias_type = "copy"
 
 [project.theme]
 language = "en"

@@ -1,5 +1,5 @@
-# Builds the documentation and puts the result on the branch gh-pages, which GitHub Pages serves.
-# Needs once: Settings > Pages > Build and deployment > Deploy from a branch: gh-pages, / (root).
+# Publishes the documentation on the branch gh-pages, which GitHub Pages serves:
+# main as the version "dev", and each release as its own version and as "latest".
 name: Documentation
 on:
   push:
@@ -10,6 +10,9 @@ on:
       - zensical.toml
       - pyproject.toml
       - .github/workflows/docs.yml
+  release:
+    types:
+      - released
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,17 +28,21 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install --group docs
+      # mike builds without --strict, so broken links are found here.
       - run: zensical build --clean --strict
-      # The branch holds only the built pages, as one commit that each run replaces.
-      - name: Publish to gh-pages
-        working-directory: site
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: Prepare gh-pages
         run: |
-          touch .nojekyll
-          git init --quiet --initial-branch gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --all
-          git commit --quiet --message "Publish the documentation from $GITHUB_SHA"
-          git push --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
+          git fetch origin gh-pages --depth=1
+      - name: Publish dev
+        if: github.ref_type == 'branch'
+        run: mike deploy --push dev
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # The installation page links to this file.
+          curl --fail --silent --show-error --location --head --output /dev/null \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/PlumblineSetup-$version.exe"
+          mike deploy --push --update-aliases "$version" latest
