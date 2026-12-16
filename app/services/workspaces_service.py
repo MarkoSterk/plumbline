@@ -19,7 +19,7 @@ from app.schemas.workspace import WorkspaceContents, WorkspaceInput
 from app.utils.clock import Clock
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class WorkspacesService(Service["App"]):

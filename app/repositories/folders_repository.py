@@ -6,7 +6,7 @@ from sqlalchemy import select
 from app.models import Collection, Folder
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class FoldersRepository(Repository[Folder, "App"]):

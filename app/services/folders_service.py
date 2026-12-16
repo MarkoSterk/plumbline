@@ -12,7 +12,7 @@ from app.schemas.folder import FolderInput
 from .tree_service import TreeService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class FoldersService(Service["App"]):

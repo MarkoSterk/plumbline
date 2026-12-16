@@ -21,7 +21,7 @@ from app.services.exchange_service import ExchangeService
 from app.services.snippets_service import SnippetsService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/exchanges")

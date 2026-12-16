@@ -14,7 +14,7 @@ from .tree_service import TreeService
 from .workspaces_service import WorkspacesService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class CollectionsService(Service["App"]):

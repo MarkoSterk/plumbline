@@ -5,7 +5,7 @@ from patera.database.sql import Repository
 from app.models import Collection
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class CollectionsRepository(Repository[Collection, "App"]):

@@ -8,7 +8,7 @@ from app.schemas.cookie import CookieResponse
 from app.services.http_sender import HttpSender
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/cookies")

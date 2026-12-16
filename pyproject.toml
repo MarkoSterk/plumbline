@@ -9,12 +9,13 @@ dependencies = [
     "patera-database>=0.18.0",
     "patera-desktop>=0.18.0",
     "patera-migrate>=0.18.0",
-    "patera[dev]>=0.128.0",
+    "patera[dev,prod]>=0.128.0",
 ]
 
 [dependency-groups]
 dev = [
-    "patera[testing]>=0.128.0",
+    "patera-desktop[pyinstaller]>=0.18.0",
+    "patera[pyinstaller,testing]>=0.128.0",
 ]
 
 [tool.pytest.ini_options]

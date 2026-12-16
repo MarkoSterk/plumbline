@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, ClassVar
 
 from app.domain.collection_node import CollectionNode
 from app.domain.folder_node import FolderNode
@@ -21,7 +21,7 @@ class PostmanWriter:
 
     SCHEMA = "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 
-    _LANGUAGES = {
+    _LANGUAGES: ClassVar[dict[str, str]] = {
         "application/xml": "xml",
         "text/xml": "xml",
         "text/html": "html",

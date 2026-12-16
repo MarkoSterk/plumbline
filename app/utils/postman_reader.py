@@ -1,6 +1,6 @@
 import json
 import re
-from typing import Any
+from typing import Any, ClassVar
 
 from app.domain.collection_node import CollectionNode
 from app.domain.folder_node import FolderNode
@@ -27,7 +27,7 @@ class PostmanReader:
     #: Where exports of this application keep what the format has no place for.
     OWN_KEY = "x-plumbline"
 
-    _TEXT_TYPES = {
+    _TEXT_TYPES: ClassVar[dict[str, str]] = {
         "text": "text/plain",
         "xml": "application/xml",
         "html": "text/html",

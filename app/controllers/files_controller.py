@@ -18,7 +18,7 @@ from app.schemas.stored_file import StoredFileResponse
 from app.services.files_service import FilesService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/files")

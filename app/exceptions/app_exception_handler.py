@@ -9,7 +9,7 @@ from .invalid_import import InvalidImport
 from .missing_item import MissingItem
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @exception_handler

@@ -18,7 +18,7 @@ from app.schemas.transfer import ImportInput, ImportResult
 from app.services.transfer_service import TransferService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/imports")

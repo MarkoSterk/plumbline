@@ -1,6 +1,7 @@
 import codecs
 import re
 import shlex
+from typing import ClassVar
 from urllib.parse import unquote_plus
 
 from app.exceptions.invalid_import import InvalidImport
@@ -24,7 +25,7 @@ class CurlCommand:
     _ANSI_QUOTED = re.compile(r"\$'((?:[^'\\]|\\.)*)'", re.DOTALL)
     _SHORT_WITH_VALUE = "XHdFubAeoTmxcwCDEKPQrtUyYz"
     _CMD = re.compile(r"\s\^(?:\"|\r?\n)")
-    _LONG_WITH_VALUE = {
+    _LONG_WITH_VALUE: ClassVar[dict[str, str]] = {
         "--request": "X",
         "--header": "H",
         "--data": "d",

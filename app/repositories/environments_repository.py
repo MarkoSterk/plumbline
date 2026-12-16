@@ -5,7 +5,7 @@ from patera.database.sql import Repository
 from app.models import Environment
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class EnvironmentsRepository(Repository[Environment, "App"]):

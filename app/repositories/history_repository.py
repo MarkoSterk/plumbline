@@ -7,7 +7,7 @@ from sqlalchemy.engine import Row
 from app.models import HistoryEntry
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class HistoryRepository(Repository[HistoryEntry, "App"]):

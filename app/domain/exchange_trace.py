@@ -1,5 +1,5 @@
 import time
-from typing import Any
+from typing import Any, ClassVar
 
 from app.schemas.exchange import Timing
 
@@ -7,7 +7,7 @@ from app.schemas.exchange import Timing
 class ExchangeTrace:
     """Measures the phases of an exchange from the HTTP client's trace events."""
 
-    _PHASES = {
+    _PHASES: ClassVar[dict[str, str]] = {
         "connect_tcp": "connect",
         "start_tls": "tls",
         "send_request_headers": "send",

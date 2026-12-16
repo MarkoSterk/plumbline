@@ -6,7 +6,7 @@ from patera import Service
 from app.models import Collection
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class SchemaGuard(Service["App"]):
@@ -20,7 +20,7 @@ class SchemaGuard(Service["App"]):
 
     async def check(self) -> None:
         database = self.app.extensions[Collection.db_name()]
-        status = await database.migrations.status()
+        status = await database.migrations.status()  # ty: ignore[missing-attribute]
         if status.pending and not status.problems and getattr(sys, "frozen", False):
             await database.migrations._cli_controller.migrate()
             status = await database.migrations.status()

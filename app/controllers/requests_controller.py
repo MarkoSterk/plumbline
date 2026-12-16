@@ -21,7 +21,7 @@ from app.schemas.saved_request import SavedRequestInput, SavedRequestResponse
 from app.services.requests_service import RequestsService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/requests")

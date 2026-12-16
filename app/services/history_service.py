@@ -15,7 +15,7 @@ from app.utils.clock import Clock
 from .history_config import HistoryConfig
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class HistoryService(Service["App", HistoryConfig]):

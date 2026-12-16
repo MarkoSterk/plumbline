@@ -14,7 +14,7 @@ from app.schemas.exchange import CheckResult, ScriptInput, ScriptReport, SendRes
 from .python_tests_config import PythonTestsConfig
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class PythonTestsService(Service["App", PythonTestsConfig]):

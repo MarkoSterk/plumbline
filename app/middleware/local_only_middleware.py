@@ -7,7 +7,7 @@ from patera.middleware import MiddlewareBase, middleware
 from .local_only_config import LocalOnlyConfig
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @middleware(order=10)

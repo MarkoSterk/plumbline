@@ -4,7 +4,7 @@ from patera import Request, Response
 from patera.middleware import MiddlewareBase, middleware
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @middleware(order=20)

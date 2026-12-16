@@ -25,7 +25,7 @@ from app.utils.local_transport import LocalTransport
 from .http_sender_config import HttpSenderConfig
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class HttpSender(Service["App", HttpSenderConfig]):

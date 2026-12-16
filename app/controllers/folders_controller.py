@@ -20,7 +20,7 @@ from app.schemas.folder import FolderInput, FolderResponse
 from app.services.folders_service import FoldersService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/folders")

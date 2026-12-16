@@ -6,7 +6,7 @@ from sqlalchemy import func, update
 from app.models import Workspace
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class WorkspacesRepository(Repository[Workspace, "App"]):

@@ -3,8 +3,7 @@ import io
 import json
 import sys
 import traceback
-from collections.abc import Iterator
-from typing import Any
+from collections.abc import Generator
 
 from .tested_response import TestedResponse
 
@@ -22,10 +21,10 @@ class PythonTests:
         self.results.append({"label": label, "passed": not problem, "actual": problem})
 
     @contextlib.contextmanager
-    def test(self, name: str) -> Iterator[None]:
+    def test(self, name: str) -> Generator:
         try:
             yield
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
             self.add(str(name), self.explain(error))
         else:
             self.add(str(name))
@@ -46,8 +45,8 @@ class PythonTests:
     def run(self, response: TestedResponse) -> None:
         names = {"__name__": "__main__", "response": response, "test": self.test}
         try:
-            exec(compile(self.code, self.FILE, "exec"), names)
-        except BaseException as error:
+            exec(compile(self.code, self.FILE, "exec"), names)  # noqa: S102
+        except BaseException as error:  # noqa: BLE001
             self.add("Test code", self.explain(error))
         if not self.results:
             self.add("Test code")

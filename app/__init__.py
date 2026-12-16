@@ -1,4 +1,7 @@
-from patera import Patera, app
+from collections.abc import Sequence
+from typing import Any
+
+from patera import BaseExtension, Patera, app
 
 from .config import Config
 from .databases import Databases
@@ -10,4 +13,4 @@ from .services.schema_guard import SchemaGuard
 class App(Patera[Config]):
     """Plumbline, a local API workbench."""
 
-    app_extensions = [Databases, SchemaGuard, WorkbenchDesktop]
+    app_extensions: Sequence[type[BaseExtension[Any, Any]]] = [Databases, SchemaGuard, WorkbenchDesktop]

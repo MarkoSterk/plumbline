@@ -27,7 +27,7 @@ from app.schemas.history import (
 from app.services.history_service import HistoryService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/history")

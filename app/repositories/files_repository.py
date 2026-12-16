@@ -5,7 +5,7 @@ from patera.database.sql import Repository
 from app.models import StoredFile
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class FilesRepository(Repository[StoredFile, "App"]):

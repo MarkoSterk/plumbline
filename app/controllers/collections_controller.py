@@ -23,7 +23,7 @@ from app.services.transfer_service import TransferService
 from app.utils.download_name import DownloadName
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/collections")

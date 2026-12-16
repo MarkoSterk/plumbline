@@ -14,7 +14,7 @@ from app.schemas.exchange import ExchangeContext
 from app.schemas.variable import Variable
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class VariablesService(Service["App"]):

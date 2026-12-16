@@ -13,7 +13,7 @@ from app.schemas.variable import Variable
 from .workspaces_service import WorkspacesService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class EnvironmentsService(Service["App"]):

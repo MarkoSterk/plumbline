@@ -18,7 +18,7 @@ from app.schemas.tree import TreeMove
 from app.services.tree_service import TreeService
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 @path("/api/tree")

@@ -10,7 +10,7 @@ from app.repositories.files_repository import FilesRepository
 from app.schemas.draft import FileReference
 
 if TYPE_CHECKING:
-    from app import App
+    from app import App  # noqa: F401
 
 
 class FilesService(Service["App"]):
