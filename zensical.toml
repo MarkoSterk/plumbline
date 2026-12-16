@@ -1,0 +1,113 @@
+# The documentation site. Preview: uv run --group docs zensical serve
+[project]
+site_name = "Plumbline"
+site_url = "https://markosterk.github.io/plumbline/"
+site_description = "A local workbench for testing HTTP APIs"
+site_author = "Marko Šterk"
+copyright = "Copyright &copy; 2026 Marko Šterk, MIT license"
+repo_url = "https://github.com/MarkoSterk/plumbline"
+repo_name = "MarkoSterk/plumbline"
+edit_uri = "edit/main/docs/"
+extra_css = ["stylesheets/extra.css"]
+
+# The first level becomes the tabs at the top: user docs and developer docs stay apart.
+nav = [
+  { "Home" = "index.md" },
+  { "User guide" = [
+    { "Start here" = [
+      "guide/install.md",
+      "guide/first-request.md",
+    ] },
+    { "Requests and responses" = [
+      "guide/requests.md",
+      "guide/credentials.md",
+      "guide/responses.md",
+      "guide/history.md",
+    ] },
+    { "Organize your work" = [
+      "guide/collections.md",
+      "guide/variables.md",
+      "guide/workspaces.md",
+    ] },
+    { "Test an API" = [
+      "guide/checks.md",
+      "guide/tests.md",
+      "guide/runner.md",
+    ] },
+    { "Import, export and share" = [
+      "guide/openapi.md",
+      "guide/import-export.md",
+      "guide/shared-files.md",
+    ] },
+    { "Reference" = [
+      "guide/settings.md",
+      "guide/data-and-safety.md",
+      "guide/shortcuts.md",
+      "guide/troubleshooting.md",
+    ] },
+  ] },
+  { "Developers" = [
+    "developers/index.md",
+    "developers/architecture.md",
+    "developers/settings.md",
+    "developers/testing.md",
+    "developers/packaging.md",
+    "developers/documentation.md",
+  ] },
+]
+
+[project.theme]
+language = "en"
+logo = "assets/plumbline.svg"
+favicon = "assets/plumbline.svg"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true

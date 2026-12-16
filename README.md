@@ -2,6 +2,8 @@
 
 A local workbench for testing HTTP APIs, built with [Patera](https://patera.markosterk.com) and SQLite. Everything you save stays on this computer.
 
+**Documentation:** https://markosterk.github.io/plumbline/ (written in [docs](docs/index.md))
+
 ## Start
 
 ```sh

@@ -16,3 +16,7 @@ app/logs/
 app/migrations/.pyway.conf
 .pytest_cache/
 .DS_Store
+
+# Documentation site
+/site/
+.cache/

@@ -17,6 +17,9 @@ dev = [
     "patera-desktop[pyinstaller]>=0.18.0",
     "patera[pyinstaller,testing]>=0.128.0",
 ]
+docs = [
+    "zensical==0.1.6",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
