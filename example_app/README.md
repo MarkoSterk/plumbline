@@ -7,6 +7,8 @@ cd example_app
 uv run patera dev
 ```
 
+If it starts as "Plumbline" on port 4780, the terminal already has the settings of Plumbline, and those win over `.env` here. Open a new terminal.
+
 - API: http://localhost:4790
 - OpenAPI interface: http://localhost:4790/openapi/docs
 - OpenAPI document: http://localhost:4790/openapi/specs.json
