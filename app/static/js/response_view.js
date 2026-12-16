@@ -1,7 +1,9 @@
 import { Dom } from "./dom.js";
 import { Exchange } from "./exchange.js";
+import { JsonTree } from "./json_tree.js";
 import { JsonView } from "./json_view.js";
 import { Notices } from "./notices.js";
+import { TextSearch } from "./text_search.js";
 
 /** Everything about the response of one request. */
 export class ResponseView {
@@ -26,6 +28,8 @@ export class ResponseView {
 
   show(result) {
     this.result = result;
+    this.tree = null;
+    this.hasTree = result.response?.body_encoding === "text" && JsonTree.canShow(result.response.body);
     if (result.error) this.section = this.section === "sent" ? "sent" : "body";
     this.draw();
   }
@@ -81,11 +85,14 @@ export class ResponseView {
     const isText = response.body_encoding === "text";
     const isImage = type.startsWith("image/");
     const canPreview = isImage || type === "text/html";
-    const looks = [...(isText ? [["pretty", "Pretty"], ["raw", "Raw"]] : []), ...(canPreview ? [["preview", "Preview"]] : [])];
+    const looks = [...(isText ? [["pretty", "Pretty"], ...(this.hasTree ? [["tree", "Tree"]] : []), ["raw", "Raw"]] : []), ...(canPreview ? [["preview", "Preview"]] : [])];
     const look = looks.some(([key]) => key === this.look) ? this.look : looks[0]?.[0];
 
-    const view = Dom.h("div", { class: "fill scroll", tabIndex: 0, "aria-label": "Response body" });
-    if (!response.size) view.append(Dom.h("p", { class: "empty" }, "The response has no body."));
+    // The tree is kept, so that what was opened stays open while looking elsewhere.
+    if (look === "tree") this.tree ??= new JsonTree(response.body);
+    const view = look === "tree" ? this.tree.element : Dom.h("div", { class: "fill scroll", tabIndex: 0, "aria-label": "Response body" });
+    if (look === "tree") this.tree.find("");
+    else if (!response.size) view.append(Dom.h("p", { class: "empty" }, "The response has no body."));
     else if (look === "preview") view.append(this.preview(type, isImage));
     else if (isText) view.append(look === "pretty" ? JsonView.render(response.body) : Dom.h("pre", { class: "text" }, response.body));
     else view.append(Dom.h("p", { class: "empty" }, `Binary data (${type || "no type"}, ${Dom.formatBytes(response.size)}). Save it to a file to open it.`));
@@ -94,7 +101,9 @@ export class ResponseView {
       Dom.h("div", { class: "toolbar" },
         looks.length > 1 && Dom.select(looks, look, (value) => { this.look = value; this.draw(); }, { "aria-label": "Show as" }),
         Dom.h("span", { class: "type-name" }, type),
-        isText && look !== "preview" && response.size > 0 && this.finder(view),
+        isText && look !== "preview" && response.size > 0 && this.finder(look === "tree" ? this.tree : new TextSearch(view)),
+        look === "tree" && Dom.iconButton("⊞", "Expand all", () => this.tree.toggleAll(true)),
+        look === "tree" && Dom.iconButton("⊟", "Collapse all", () => this.tree.toggleAll(false)),
         Dom.h("span", { class: "spacer" }),
         isText && Dom.button("Copy", () => Notices.attempt(async () => {
           await navigator.clipboard.writeText(response.body);
@@ -124,44 +133,26 @@ export class ResponseView {
   }
 
   /** Finds text in the shown body; Return goes to the next match. */
-  finder(view) {
+  finder(target) {
     const count = Dom.h("span", { class: "hint", "aria-live": "polite" });
-    let ranges = [];
+    let total = 0;
     let current = 0;
-    const mark = () => {
-      if (!window.Highlight) return;
-      CSS.highlights.set("found", new Highlight(...ranges));
-      CSS.highlights.set("found-now", new Highlight(...ranges.slice(current, current + 1)));
-      if (!ranges.length) return;
-      const place = ranges[current].getBoundingClientRect();
-      const frame = view.getBoundingClientRect();
-      if (place.top < frame.top || place.bottom > frame.bottom) view.scrollTop += place.top - frame.top - frame.height / 3;
-      count.textContent = `${current + 1} of ${ranges.length}${ranges.length === 1000 ? "+" : ""}`;
+    const show = () => {
+      target.show(current);
+      count.textContent = `${current + 1} of ${total}${total === TextSearch.LIMIT ? "+" : ""}`;
     };
     const search = (text) => {
-      ranges = [];
+      total = target.find(text);
       current = 0;
-      count.textContent = "";
-      const needle = text.toLowerCase();
-      const walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
-      while (needle && ranges.length < 1000 && walker.nextNode()) {
-        const hay = walker.currentNode.data.toLowerCase();
-        for (let at = hay.indexOf(needle); at >= 0 && ranges.length < 1000; at = hay.indexOf(needle, at + needle.length)) {
-          const range = new Range();
-          range.setStart(walker.currentNode, at);
-          range.setEnd(walker.currentNode, Math.min(at + needle.length, walker.currentNode.length));
-          ranges.push(range);
-        }
-      }
-      if (needle && !ranges.length) count.textContent = "Not found";
-      mark();
+      count.textContent = text && !total ? "Not found" : "";
+      if (total) show();
     };
     const input = Dom.textInput("", search, {
       type: "search", placeholder: "Find", "aria-label": "Find in the body", class: "find",
       onkeydown: (event) => {
-        if (event.key !== "Enter" || event.metaKey || event.ctrlKey || !ranges.length) return;
-        current = (current + (event.shiftKey ? ranges.length - 1 : 1)) % ranges.length;
-        mark();
+        if (event.key !== "Enter" || event.metaKey || event.ctrlKey || !total) return;
+        current = (current + (event.shiftKey ? total - 1 : 1)) % total;
+        show();
       },
     });
     return Dom.h("span", { class: "finder" }, input, count);

@@ -10,6 +10,7 @@
   --chalk-wash: light-dark(#dde8f7, #1f3149);
   --on-chalk: light-dark(#ffffff, #0d1a2b);
   --brass: light-dark(#8f6212, #dba94b);
+  --plum: light-dark(#7b3f9d, #c79bea);
   --pass: light-dark(#1b7448, #62c491);
   --fail: light-dark(#b4352c, #f08a80);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -215,7 +216,26 @@ input[type="checkbox"] { accent-color: var(--chalk); margin: 0; }
 pre.text { font: 12px/1.6 var(--mono); padding: 4px var(--gap) var(--gap); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
 .json-name { color: var(--chalk); }
 .json-string { color: var(--pass); }
-.json-literal { color: var(--brass); }
+.json-literal, .json-number { color: var(--brass); }
+.json-boolean { color: var(--plum); }
+.json-null, .json-index, .json-size { color: var(--muted); }
+.json-tree { position: relative; overflow-anchor: none; font: 12px/20px var(--mono); }
+.json-tree:focus-visible { outline-offset: -2px; }
+.json-rows { position: absolute; left: 0; min-width: 100%; width: max-content; }
+.json-row { height: 20px; padding-right: var(--gap); white-space: pre; cursor: default; }
+.json-row[aria-expanded] { cursor: pointer; }
+.json-row:hover { background: var(--panel); }
+.json-row.active { background: var(--chalk-wash); }
+.json-row > * { vertical-align: top; }
+.json-toggle, .json-no-toggle { display: inline-block; width: 11px; height: 11px; margin: 4px 6px 0 0; }
+.json-toggle { border: 1px solid var(--muted); border-radius: 2px; background: linear-gradient(var(--ink), var(--ink)) center / 5px 1px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1px 5px no-repeat, var(--raised); }
+.json-toggle.open { background: linear-gradient(var(--ink), var(--ink)) center / 5px 1px no-repeat, var(--raised); }
+.json-mark { display: inline-block; min-width: 14px; margin-right: 6px; color: var(--chalk); font-weight: 700; }
+.json-mark:empty { width: 7px; min-width: 0; height: 7px; margin: 6px 7px 0 3px; border-radius: 1px; background: var(--muted); }
+.json-mark.string { background: var(--pass); }
+.json-mark.number { background: var(--brass); }
+.json-mark.boolean { background: var(--plum); }
+.json-size { margin-left: 8px; }
 ::highlight(found) { background: light-dark(#f4dfae, #5a4618); }
 ::highlight(found-now) { background: light-dark(#e9b949, #c28f26); color: #17242e; }
 .preview-image { max-width: 100%; display: block; margin: auto; padding: var(--gap); }
