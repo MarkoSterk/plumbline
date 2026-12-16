@@ -4,6 +4,9 @@
 
 #define AppName "Plumbline"
 #define AppExe "Plumbline.exe"
+; Windows remembers icons by their path, so the shortcuts name the icon file: with
+; the icon of the program they would keep showing the one of the version before.
+#define AppIcon "{app}\_internal\app\static\plumbline.ico"
 ; The command passes the version of pyproject.toml.
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -16,7 +19,9 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=Marko Šterk
 DefaultDirName={autopf}\{#AppName}
-UninstallDisplayIcon={app}\{#AppExe}
+UninstallDisplayIcon={#AppIcon}
+; Makes Windows load changed icons again after installing.
+ChangesAssociations=yes
 OutputDir=dist\installer
 OutputBaseFilename=PlumblineSetup
 WizardStyle=modern dynamic
@@ -45,8 +50,8 @@ Source: "dist\desktop\Plumbline\*"; DestDir: "{app}"; Flags: ignoreversion recur
 Source: "LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconFilename: "{#AppIcon}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconFilename: "{#AppIcon}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
