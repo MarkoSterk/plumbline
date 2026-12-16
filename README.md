@@ -34,10 +34,23 @@ Run `migrate:migrate` again after pulling new migrations. The app refuses to sta
 - **Tests**: Python or JavaScript code that looks at the response after every send and in collection runs. JavaScript runs in a sandbox without network access. Python runs as a program on this computer with your rights, so imported Python tests stay off until you turn them on.
 - **Responses**: formatted, raw and preview views, search, headers, what was really sent, redirects, and the time each phase took.
 - **History, cookies, and code** for cURL, Python and JavaScript.
+- **APIs with an OpenAPI document**: import its URL, or the file, and get all requests at once, see below.
 - **Import and export** of single collections and environments in the Postman v2.1 format.
 - **Export everything**: the Export button saves a whole workspace, or all of them, in one file. Importing it adds new workspaces and replaces nothing. This file is Plumbline's own format, so use the single exports for Postman.
 
-Not included: Postman's pre-request and test scripts (an import lists the ones it leaves out), OAuth 2 sign-in flows, WebSocket and gRPC, mock servers, OpenAPI import, and syncing or sharing.
+Not included: Postman's pre-request and test scripts (an import lists the ones it leaves out), OAuth 2 sign-in flows, WebSocket and gRPC, mock servers, OpenAPI documents in YAML or of version 2, and syncing or sharing.
+
+## Import an API from its OpenAPI document
+
+Choose **Import** and paste the URL of the document, for example `http://localhost:4790/openapi/specs.json`. For a Patera application the address alone, `http://localhost:4790`, is enough. The JSON file itself works too.
+
+- Every group of the OpenAPI interface becomes a collection. Requests without a group go into a collection with the name of the API.
+- Each request gets its method, URL, query, headers and body (JSON, form, URL-encoded, text or file). Values come from the examples and defaults in the document, or else fit the type. Optional query parameters and headers are there but turned off. The types of the body fields are listed in the notes on the Options tab.
+- The address of the API is the variable `base_url` of each collection, and parts of the path, such as `{{product_id}}`, are variables too. An environment with `base_url` overrules all the collections at once.
+- If the API asks for credentials, the requests use variables such as `{{token}}`, which you add to an environment or collection.
+- Importing again adds new collections and changes none of the old ones.
+
+[example_app](example_app/README.md) is a small API to try this with.
 
 ## Share a workspace through a file
 

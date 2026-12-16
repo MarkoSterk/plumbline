@@ -75,7 +75,10 @@ class Workbench {
     else {
       if (result.kind === "collection") this.store.toggle(`collection-${result.id}`, true);
       await Notices.attempt(() => (result.kind === "workspace" ? this.store.openWorkspace(result.id) : this.store.load()));
-      Notices.show(`Imported ${result.name}.`);
+      const count = (number, what) => `${number} ${what}${number === 1 ? "" : "s"}`;
+      Notices.show(result.kind === "api"
+        ? `Imported ${result.name}: ${count(result.requests, "request")} in ${count(result.collections, "collection")}.`
+        : `Imported ${result.name}.`);
     }
     if (result.warnings.length) await Dialogs.warnings("Imported, with gaps", result.warnings);
   }

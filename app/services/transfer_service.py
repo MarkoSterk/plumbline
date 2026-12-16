@@ -16,11 +16,13 @@ from app.schemas.variable import Variable
 from app.schemas.workspace import WorkspaceInput
 from app.utils.curl_command import CurlCommand
 from app.utils.local_details import LocalDetails
+from app.utils.open_api_reader import OpenApiReader
 from app.utils.postman_reader import PostmanReader
 from app.utils.postman_writer import PostmanWriter
 from app.utils.unique_name import UniqueName
 from app.utils.workspace_file import WorkspaceFile
 
+from .document_loader import DocumentLoader
 from .environments_service import EnvironmentsService
 from .files_service import FilesService
 from .tree_service import TreeService
@@ -34,6 +36,7 @@ class TransferService(Service["App"]):
     """Imports and exports collections, environments, workspaces and cURL."""
 
     collections: Inject[CollectionsRepository]
+    documents: Inject[DocumentLoader]
     environments: Inject[EnvironmentsService]
     files: Inject[FilesService]
     tree: Inject[TreeService]
@@ -49,16 +52,23 @@ class TransferService(Service["App"]):
                 draft=draft,
                 warnings=warnings,
             )
+        text, address = data.content, None
+        if DocumentLoader.is_address(text):
+            text, address = await self.documents.load(text)
         try:
-            content = json.loads(data.content.removeprefix("﻿"))
+            content = json.loads(text.removeprefix("﻿"))
         except ValueError:
             raise InvalidImport(
-                "This is neither a cURL command nor a JSON file."
+                f"{address} is not a JSON file."
+                if address
+                else "This is neither a cURL command, a URL nor a JSON file."
             ) from None
         try:
             if WorkspaceFile.is_workspaces(content):
                 return await self._import_workspaces(content)
             await self.workspaces.get(data.workspace_id)
+            if OpenApiReader.is_document(content):
+                return await self._import_api(content, address, data.workspace_id)
             if PostmanReader.is_collection(content):
                 return await self._import_collection(content, data.workspace_id)
             if isinstance(content, dict) and isinstance(content.get("values"), list):
@@ -70,8 +80,33 @@ class TransferService(Service["App"]):
                 f"The file has an invalid value at {place}: {first['msg']}"
             ) from None
         raise InvalidImport(
-            "The JSON is not a collection (version 2.0 or 2.1), an environment "
-            "or a Plumbline workspace."
+            "The JSON is not an OpenAPI document, a collection (version 2.0 or "
+            "2.1), an environment or a Plumbline workspace."
+        )
+
+    async def _import_api(
+        self, content: dict[str, Any], address: str | None, workspace_id: int
+    ) -> ImportResult:
+        """Adds a collection for each group of an OpenAPI document."""
+        if not OpenApiReader.is_supported(content):
+            raise InvalidImport("Only OpenAPI documents of version 3 can be imported.")
+        reader = OpenApiReader(content, address)
+        nodes = reader.collections()
+        if not nodes:
+            raise InvalidImport("The OpenAPI document describes no requests.")
+        taken = {row.name for row in await self.collections.ordered(workspace_id)}
+        for node in nodes:
+            if node.name in taken:
+                name = f"{node.name[:90]} ({reader.title[:90]})"
+                node.name = UniqueName.among(name, taken)
+            taken.add(node.name)
+            await self.tree.store(node, workspace_id)
+        return ImportResult(
+            kind=ImportKind.API,
+            name=reader.title,
+            collections=len(nodes),
+            requests=sum(len(node.children) for node in nodes),
+            warnings=reader.warnings,
         )
 
     async def _import_collection(

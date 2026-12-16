@@ -38,5 +38,5 @@ class ImportsController(Controller["App"]):
     async def create(
         self, req: Request, data: RequestBody[ImportInput]
     ) -> Response[ImportResult]:
-        """Imports a collection, environment or workspace file, or reads cURL."""
+        """Imports an API, collection, environment or workspace, or reads cURL."""
         return req.res.json(await self.transfer.import_text(data))

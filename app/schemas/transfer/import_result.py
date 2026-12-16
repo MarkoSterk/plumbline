@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.schemas.draft import RequestDraft
 
@@ -12,4 +12,6 @@ class ImportResult(BaseModel):
     name: str
     id: int | None = None
     draft: RequestDraft | None = None
+    collections: int = Field(0, description="How many an API was turned into.")
+    requests: int = Field(0, description="How many an API was turned into.")
     warnings: list[str] = []
