@@ -48,7 +48,7 @@ This packages the program and builds `dist/installer/PlumblineSetup.exe` from `i
 - **Variables**: `{{name}}` from the environment, the collection or the globals, plus generated values such as `{{$uuid}}`.
 - **Checks and captures**: compare the status, time, headers, body or a JSON value, and store values from a response as variables, for example a login token.
 - **Tests**: Python or JavaScript code that looks at the response after every send and in collection runs. JavaScript runs in a sandbox without network access. Python runs as a program on this computer with your rights, so imported Python tests stay off until you turn them on.
-- **Responses**: formatted, tree, raw and preview views, search, headers, what was really sent, redirects, and the time each phase took.
+- **Responses**: tree (for JSON and XML), formatted, raw and preview views, search, headers, what was really sent, redirects, and the time each phase took.
 - **History, cookies, and code** for cURL, Python and JavaScript.
 - **APIs with an OpenAPI document**: import its URL, or the file, and get all requests at once, see below.
 - **Import and export** of single collections and environments in the Postman v2.1 format.

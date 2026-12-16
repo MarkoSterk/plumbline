@@ -1,15 +1,17 @@
+import { BodyTree } from "./body_tree.js";
 import { Dom } from "./dom.js";
 import { Exchange } from "./exchange.js";
-import { JsonTree } from "./json_tree.js";
+import { JsonOutline } from "./json_outline.js";
 import { JsonView } from "./json_view.js";
 import { Notices } from "./notices.js";
 import { TextSearch } from "./text_search.js";
+import { XmlOutline } from "./xml_outline.js";
 
 /** Everything about the response of one request. */
 export class ResponseView {
   constructor() {
     this.section = "body";
-    this.look = "pretty";
+    this.look = null; // Until one is chosen, the first that fits the response.
     this.element = Dom.h("section", { class: "response", "aria-label": "Response" });
     this.clear();
   }
@@ -28,10 +30,19 @@ export class ResponseView {
 
   show(result) {
     this.result = result;
-    this.tree = null;
-    this.hasTree = result.response?.body_encoding === "text" && JsonTree.canShow(result.response.body);
+    const outline = result.response && ResponseView.outline(result.response);
+    this.tree = outline ? new BodyTree(outline) : null;
     if (result.error) this.section = this.section === "sent" ? "sent" : "body";
     this.draw();
+  }
+
+  static type(response) { return response.content_type.split(";")[0].trim().toLowerCase(); }
+
+  /** The structure of a JSON or XML body; null when it has none. */
+  static outline(response) {
+    const { body } = response;
+    if (response.body_encoding !== "text") return null;
+    return JsonOutline.of(body) ?? (XmlOutline.isXml(ResponseView.type(response), body) ? XmlOutline.of(body) : null);
   }
 
   statusLine() {
@@ -81,15 +92,14 @@ export class ResponseView {
       return Dom.h("div", { class: "fill padded" }, Dom.h("p", { class: "error-message" }, error.message),
         error.detail && Dom.h("pre", { class: "detail" }, error.detail));
     }
-    const type = response.content_type.split(";")[0].trim().toLowerCase();
+    const type = ResponseView.type(response);
     const isText = response.body_encoding === "text";
     const isImage = type.startsWith("image/");
     const canPreview = isImage || type === "text/html";
-    const looks = [...(isText ? [["pretty", "Pretty"], ...(this.hasTree ? [["tree", "Tree"]] : []), ["raw", "Raw"]] : []), ...(canPreview ? [["preview", "Preview"]] : [])];
+    const looks = [...(isText ? [...(this.tree ? [["tree", "Tree"]] : []), ["pretty", "Pretty"], ["raw", "Raw"]] : []), ...(canPreview ? [["preview", "Preview"]] : [])];
     const look = looks.some(([key]) => key === this.look) ? this.look : looks[0]?.[0];
 
     // The tree is kept, so that what was opened stays open while looking elsewhere.
-    if (look === "tree") this.tree ??= new JsonTree(response.body);
     const view = look === "tree" ? this.tree.element : Dom.h("div", { class: "fill scroll", tabIndex: 0, "aria-label": "Response body" });
     if (look === "tree") this.tree.find("");
     else if (!response.size) view.append(Dom.h("p", { class: "empty" }, "The response has no body."));
