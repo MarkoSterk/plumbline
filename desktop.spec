@@ -75,7 +75,7 @@ BINARIES = []
 # Modules left out: development tools that dependencies import optionally.
 EXCLUDES = ["mypy", "pytest", "_pytest"]
 # The program's icon (.ico on Windows, .icns on macOS), or None.
-ICON = None
+ICON = "app/static/plumbline.ico"
 # True shows a console window with the program's output, handy when debugging.
 CONSOLE = False
 # True makes one executable file instead of a folder. It is unpacked again at

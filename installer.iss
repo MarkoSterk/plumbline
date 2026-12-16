@@ -20,6 +20,7 @@ UninstallDisplayIcon={app}\{#AppExe}
 OutputDir=dist\installer
 OutputBaseFilename=PlumblineSetup
 WizardStyle=modern dynamic
+SetupIconFile=app\static\plumbline.ico
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
