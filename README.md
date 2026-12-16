@@ -23,6 +23,14 @@ uv run patera cli desktop:run
 
 Run `migrate:migrate` again after pulling new migrations. The app refuses to start, and says so, when the database is behind.
 
+### As a Windows program
+
+```sh
+uv run patera cli desktop:package
+```
+
+This builds `dist/desktop/Plumbline/`: `Plumbline.exe` with the `_internal` folder it needs, so move or share the whole folder. Data, logs and an optional `settings.env` are in `%APPDATA%\Plumbline`, and new migrations are applied at the start. Settings for the program are in `desktop.env`, not `.env`. Python code in the Tests tab does not run in the packaged program.
+
 ## What it does
 
 - **Requests**: any method, query parameters, headers, and JSON, text, form, file, URL-encoded and GraphQL bodies. Paste a cURL command into the URL field to fill in a request.
