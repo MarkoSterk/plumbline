@@ -55,6 +55,21 @@ export class Tabs {
     this.tabs = this.tabs.filter((tab) => !tab.gone);
     if (!this.tabs.length) this.newRequest();
     else this.activate(this.tabs.find((tab) => tab.key === Store.recall(`active.${this.workspaceId}`, 0)) ?? this.tabs[0]);
+    this.reread();
+  }
+
+  /** Saved requests without own changes show what the server has now. */
+  async reread() {
+    await Promise.all(this.tabs.filter((tab) => tab.kind === "request" && tab.request_id).map(async (tab) => {
+      const item = await Api.get(`requests/${tab.request_id}`).catch(() => null);
+      const saved = JSON.stringify(item?.draft);
+      // Looked at after the answer: the tab may have been edited or closed by now.
+      if (!item || saved === tab.saved || Tabs.isDirty(tab) || !this.tabs.includes(tab)) return;
+      Object.assign(tab, { draft: item.draft, saved });
+      const editor = this.editors.get(tab);
+      if (editor) { editor.draw(); editor.refresh(); }
+      this.changed(tab);
+    }));
   }
 
   /** Requests that are not saved yet are told apart by their path. */

@@ -2,7 +2,7 @@ import base64
 import json
 from typing import Any
 
-from response_headers import ResponseHeaders
+from .response_headers import ResponseHeaders
 
 
 class TestedResponse:

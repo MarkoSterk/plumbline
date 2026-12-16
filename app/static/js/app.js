@@ -4,6 +4,7 @@ import { Dom } from "./dom.js";
 import { EnvironmentList } from "./environment_list.js";
 import { HistoryList } from "./history_list.js";
 import { Notices } from "./notices.js";
+import { SharedFiles } from "./shared_files.js";
 import { Store } from "./store.js";
 import { Tabs } from "./tabs.js";
 import { WorkspaceMenu } from "./workspace_menu.js";
@@ -13,6 +14,7 @@ class Workbench {
   constructor() {
     this.store = new Store();
     this.tabs = new Tabs(this.store);
+    this.shared = new SharedFiles(this.store, this.tabs);
     this.panels = {
       collections: ["Collections", new CollectionTree(this.store, this.tabs)],
       environments: ["Environments", new EnvironmentList(this.store, this.tabs)],
@@ -20,7 +22,7 @@ class Workbench {
     };
     this.shown = Store.recall("panel", "collections");
     this.picker = document.getElementById("environment");
-    this.workspaceMenu = new WorkspaceMenu(this.store, document.getElementById("workspace"));
+    this.workspaceMenu = new WorkspaceMenu(this.store, this.shared, document.getElementById("workspace"));
   }
 
   async start() {
@@ -41,6 +43,9 @@ class Workbench {
     this.workspaceMenu.draw();
     this.drawSideTabs();
     this.drawPanel();
+    // Tabs remembered from last time may show what a shared file has replaced.
+    this.tabs.follow();
+    await this.shared.start();
   }
 
   drawSideTabs() {
@@ -72,12 +77,7 @@ class Workbench {
       await Notices.attempt(() => (result.kind === "workspace" ? this.store.openWorkspace(result.id) : this.store.load()));
       Notices.show(`Imported ${result.name}.`);
     }
-    if (result.warnings.length) {
-      await Dialogs.open("Imported, with gaps", (close) => ({
-        content: Dom.h("ul", { class: "warnings" }, result.warnings.map((text) => Dom.h("li", {}, text))),
-        actions: Dialogs.submitButton("OK"), submit: () => close(true),
-      }), { dismiss: null });
-    }
+    if (result.warnings.length) await Dialogs.warnings("Imported, with gaps", result.warnings);
   }
 
   keys(event) {

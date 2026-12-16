@@ -191,7 +191,7 @@ async def test_upgrading_keeps_everything(tmp_path, monkeypatch):
     for table in [*tables.split(), "collections", "stored_files"]:
         database.execute(f"DROP TABLE {table}")
     database.executescript(script.read_text())
-    database.execute("DELETE FROM pyway_migrations WHERE name LIKE 'V2_0%'")
+    database.execute("DELETE FROM pyway_migrations WHERE name NOT LIKE 'V1_0%'")
     database.executescript(
         "INSERT INTO collections (name, auth, variables, created_at)"
         " VALUES ('Old', '{\"type\": \"none\"}', '[]', 1);"

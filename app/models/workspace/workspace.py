@@ -11,3 +11,8 @@ class Workspace(DeclarativeBaseModel):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     name: Mapped[str]
     created_at: Mapped[int]
+    #: The file this workspace follows, as it is written in the settings.
+    shared_file: Mapped[str | None]
+    #: Fingerprints of the file and of the workspace when they last agreed.
+    shared_digest: Mapped[str | None]
+    shared_state: Mapped[str | None]

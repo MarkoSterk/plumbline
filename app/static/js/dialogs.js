@@ -35,6 +35,13 @@ export class Dialogs {
     }));
   }
 
+  static warnings(title, warnings) {
+    return Dialogs.open(title, (close) => ({
+      content: Dom.h("ul", { class: "warnings" }, warnings.map((text) => Dom.h("li", {}, text))),
+      actions: Dialogs.submitButton("OK"), submit: () => close(true),
+    }), { dismiss: null });
+  }
+
   static name(title, value, action) {
     return Dialogs.open(title, (close) => {
       let name = value;

@@ -6,7 +6,7 @@ import traceback
 from collections.abc import Iterator
 from typing import Any
 
-from tested_response import TestedResponse
+from .tested_response import TestedResponse
 
 
 class PythonTests:

@@ -39,6 +39,27 @@ Run `migrate:migrate` again after pulling new migrations. The app refuses to sta
 
 Not included: Postman's pre-request and test scripts (an import lists the ones it leaves out), OAuth 2 sign-in flows, WebSocket and gRPC, mock servers, OpenAPI import, and syncing or sharing.
 
+## Share a workspace through a file
+
+A workspace can follow a file, for example one that is committed to a repository. The file is read at every start, and the workspace is brought up to date with it.
+
+1. Export the workspace with the Export button, without secret values, and put the file where you want it.
+2. Name it in `.env`. Paths are relative to the folder the app is started in, and each file holds one workspace:
+
+   ```sh
+   PATERA_SHARED_WORKSPACES_SERVICE__FILES=["shared.plumbline.json"]
+   ```
+
+3. Restart. The menu of workspaces now has **Save to shared file** and **Load shared files again**.
+
+- A changed file replaces the collections, requests and environments of its workspace. An unchanged file leaves the workspace alone.
+- Your changes are not written to the file until you choose **Save to shared file**. If the file changes first, your version is kept in a new workspace named "… (my changes)", and nothing is merged. Values that requests capture count as changes too, unless the variable is marked as secret.
+- Values of secret variables never get into the file. Enter them once; they stay on your computer when the file is loaded again. Tokens and passwords typed under Credentials do get into the file, so use secret variables for those.
+- Attached files are not in the file either. Files you attached stay attached while the request keeps the same file name.
+- New or changed Python tests from the file are off until you turn them on.
+- If a file is missing or invalid, the app says so and keeps what it had.
+- A deleted workspace comes back at the next start while its file is still in the setting.
+
 ## Data and safety
 
 - Data is in `plumbline.db` in the project folder. Settings are in `.env`.

@@ -24,7 +24,13 @@ class PythonTestsService(Service["App", PythonTestsConfig]):
     can do what any program of the user can.
     """
 
-    HARNESS = Path(__file__).parent.parent / "harness"
+    FOLDER = Path(__file__).parent.parent
+    #: Starts the harness without leaving the application's modules importable.
+    PROGRAM = (
+        "import sys; sys.path.insert(0, sys.argv[1]); "
+        "from harness.python_tests import PythonTests; "
+        "del sys.path[0]; PythonTests.main()"
+    )
     LABEL = "Test code"
     OUTPUT_LIMIT = 20_000
 
@@ -45,7 +51,7 @@ class PythonTestsService(Service["App", PythonTestsConfig]):
         }
         try:
             done = subprocess.run(
-                [sys.executable, "-I", "-X", "utf8", str(self.HARNESS)],
+                [sys.executable, "-I", "-X", "utf8", "-c", self.PROGRAM, str(self.FOLDER)],
                 input=data,
                 capture_output=True,
                 timeout=limit,

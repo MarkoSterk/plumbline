@@ -183,3 +183,74 @@ class TreeService(Service["App"]):
                     updated_at=Clock.now_ms(),
                 )
         await self.requests.flush()
+
+    async def replace(self, workspace_id: int, nodes: list[CollectionNode]) -> None:
+        """Gives a workspace these collections; those with a known name stay."""
+        known = await self.collections.ordered(workspace_id)
+        for position, node in enumerate(nodes):
+            collection = next((row for row in known if row.name == node.name), None)
+            if collection is None:
+                collection = await self.store(node, workspace_id)
+            else:
+                known.remove(collection)
+                collection.description = node.description
+                collection.auth = node.auth.model_dump(mode="json")
+                collection.variables = [
+                    row.model_dump(mode="json") for row in node.variables
+                ]
+                await self._replace_children(collection.id, None, node.children)
+            collection.position = position
+        for collection in known:
+            await self.collections.delete(collection)
+        await self.collections.flush()
+
+    async def _replace_children(
+        self,
+        collection_id: int,
+        folder_id: int | None,
+        nodes: list[FolderNode | RequestNode],
+    ) -> None:
+        known = await self.children(collection_id, folder_id)
+        for position, node in enumerate(nodes):
+            kind = Folder if isinstance(node, FolderNode) else SavedRequest
+            item = next(
+                (row for row in known if type(row) is kind and row.name == node.name),
+                None,
+            )
+            if item is not None:
+                known.remove(item)
+            if isinstance(node, FolderNode):
+                auth = node.auth.model_dump(mode="json")
+                if not isinstance(item, Folder):
+                    item = await self.folders.create_and_flush(
+                        collection_id=collection_id,
+                        parent_id=folder_id,
+                        name=node.name,
+                        auth=auth,
+                    )
+                item.description = node.description
+                item.auth = auth
+                await self._replace_children(collection_id, item.id, node.children)
+            else:
+                draft = node.draft.model_dump(mode="json")
+                if not isinstance(item, SavedRequest):
+                    item = await self.requests.create_and_flush(
+                        collection_id=collection_id,
+                        folder_id=folder_id,
+                        name=node.name,
+                        method=node.draft.method,
+                        draft=draft,
+                        updated_at=Clock.now_ms(),
+                    )
+                elif item.draft != draft:
+                    item.updated_at = Clock.now_ms()
+                item.method = node.draft.method
+                item.url = node.draft.url
+                item.draft = draft
+            item.position = position
+        for item in known:
+            if isinstance(item, Folder):
+                await self.folders.delete(item)
+            else:
+                await self.requests.delete(item)
+        await self.requests.flush()

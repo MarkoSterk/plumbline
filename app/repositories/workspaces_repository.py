@@ -15,6 +15,9 @@ class WorkspacesRepository(Repository[Workspace, "App"]):
     async def ordered(self) -> list[Workspace]:
         return await self.query.order_by(func.lower(Workspace.name), Workspace.id).all()
 
+    async def of_file(self, file: str) -> Workspace | None:
+        return await self.query.filter_by(shared_file=file).first()
+
     async def lock(self, workspace_id: int) -> None:
         """
         Makes other writers wait until this transaction ends, so that what is

@@ -8,6 +8,7 @@ from .middleware.local_only_config import LocalOnlyConfig
 from .services.history_config import HistoryConfig
 from .services.http_sender_config import HttpSenderConfig
 from .services.python_tests_config import PythonTestsConfig
+from .services.shared_workspaces_config import SharedWorkspacesConfig
 
 
 class Config(BaseConfig):
@@ -21,3 +22,4 @@ class Config(BaseConfig):
     HTTP_SENDER: HttpSenderConfig
     HISTORY_SERVICE: HistoryConfig
     PYTHON_TESTS_SERVICE: PythonTestsConfig
+    SHARED_WORKSPACES_SERVICE: SharedWorkspacesConfig

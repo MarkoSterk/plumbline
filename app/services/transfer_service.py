@@ -15,6 +15,7 @@ from app.schemas.transfer import ImportInput, ImportKind, ImportResult
 from app.schemas.variable import Variable
 from app.schemas.workspace import WorkspaceInput
 from app.utils.curl_command import CurlCommand
+from app.utils.local_details import LocalDetails
 from app.utils.postman_reader import PostmanReader
 from app.utils.postman_writer import PostmanWriter
 from app.utils.unique_name import UniqueName
@@ -77,7 +78,7 @@ class TransferService(Service["App"]):
         self, content: dict[str, Any], workspace_id: int
     ) -> ImportResult:
         node, warnings = PostmanReader.collection(content)
-        await self._drop_unknown_files(node.children, warnings)
+        await self.drop_unknown_files(node.children, warnings)
         self._pause_python_tests(node.children, warnings)
         collection = await self.tree.store(node, workspace_id)
         return ImportResult(
@@ -87,13 +88,13 @@ class TransferService(Service["App"]):
             warnings=warnings,
         )
 
-    async def _drop_unknown_files(
+    async def drop_unknown_files(
         self, nodes: list[FolderNode | RequestNode], warnings: list[str]
     ) -> None:
         """Exports name files of the installation that wrote them."""
         for node in nodes:
             if isinstance(node, FolderNode):
-                await self._drop_unknown_files(node.children, warnings)
+                await self.drop_unknown_files(node.children, warnings)
                 continue
             body = node.draft.body
             if body.file and not await self.files.is_kept(body.file):
@@ -110,16 +111,11 @@ class TransferService(Service["App"]):
     def _pause_python_tests(
         self, nodes: list[FolderNode | RequestNode], warnings: list[str]
     ) -> None:
-        """Code from a file must not run on this computer before someone read it."""
         for node in nodes:
             if isinstance(node, FolderNode):
                 self._pause_python_tests(node.children, warnings)
-            elif node.draft.tests.enabled and node.draft.tests.python.strip():
-                node.draft.tests.enabled = False
-                warnings.append(
-                    f"The tests of {node.name!r} are turned off, because they contain "
-                    "Python code. Read it, then turn them on in the Tests tab."
-                )
+            else:
+                LocalDetails.pause_python(node, warnings)
 
     async def _import_environment(
         self, content: dict[str, Any], workspace_id: int
@@ -172,6 +168,11 @@ class TransferService(Service["App"]):
             await self._import_environment(environment, workspace.id)
         variables = PostmanReader.variables(row.get("globals"))
         await self.environments.set_globals(workspace.id, variables)
+
+    @staticmethod
+    def as_text(content: dict[str, Any]) -> str:
+        """JSON with one value per line, so that version control shows changes."""
+        return json.dumps(content, indent=2, ensure_ascii=False) + "\n"
 
     async def export_workspaces(
         self, workspaces: list[Workspace], include_secrets: bool
