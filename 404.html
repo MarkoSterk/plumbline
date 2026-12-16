@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - Plumbline</title>
+  <script>
+    // Addresses without a version, from before there were versions, lead to the latest one.
+    // Plumbline 0.2.0 opens /guide/install/#use-an-older-version.
+    if (/^\/(guide|developers)\//.test(location.pathname)) {
+      location.replace("/latest" + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; max-width: 34rem; margin: 20vh auto; padding: 0 1.5rem; }
+    :root { color-scheme: light dark; }
+  </style>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p>This page may not exist in the version you chose. Go to the <a href="/latest/">latest documentation</a>.</p>
+</body>
+</html>
