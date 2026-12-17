@@ -7,14 +7,14 @@ requires-python = ">=3.13"
 dependencies = [
     "httpx>=0.29.0",
     "patera-database>=0.18.0",
-    "patera-desktop>=0.18.0",
+    "patera-desktop>=0.18.3",
     "patera-migrate>=0.18.0",
     "patera[dev,prod]>=0.128.0",
 ]
 
 [dependency-groups]
 dev = [
-    "patera-desktop[pyinstaller]>=0.18.0",
+    "patera-desktop[pyinstaller]>=0.18.3",
     "patera[pyinstaller,testing]>=0.128.0",
 ]
 docs = [

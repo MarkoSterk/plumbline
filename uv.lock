@@ -670,7 +670,7 @@ wheels = [
 
 [[package]]
 name = "patera-desktop"
-version = "0.18.0"
+version = "0.18.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "patera" },
@@ -678,9 +678,9 @@ dependencies = [
     { name = "pywebview" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/11/3f/ae2bb845473ef486738d3f0e92a497f74dd201e13720d636ea3c889f0239/patera_desktop-0.18.0.tar.gz", hash = "sha256:1d0b6de7a00d9cd9a0b9abd55bdaee6f519694be9fe81e6a184282f6514c9e63", size = 26108, upload-time = "2026-12-09T12:15:56.04Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/7e/b5291d205e2a456cc8fa6d832c9874943f84211cd121251d1c051d90514d/patera_desktop-0.18.3.tar.gz", hash = "sha256:9ba72616f6a3f02ae885f3597fb9945049a0395101199828ab9ee44190383545", size = 26593, upload-time = "2026-12-17T06:16:01.367Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/36/b0/f1f152deb07d2ea8a4c6b127a0567fb4bdf9e353d8822e6a6ac43684d30c/patera_desktop-0.18.0-py3-none-any.whl", hash = "sha256:e081f533644e0fec5ca935673b35f3b0eee418ea6cbd9dbc1a74233a7a5dd660", size = 31704, upload-time = "2026-12-09T12:15:55.118Z" },
+    { url = "https://files.pythonhosted.org/packages/12/21/7773bbf5c1f21ea00a643ec37615669cdba00744fba6a2f40206cd1f4e83/patera_desktop-0.18.3-py3-none-any.whl", hash = "sha256:dc27f45998654921b2ab9b16916309f963cde67a6e7a964ce7909911b530869a", size = 32060, upload-time = "2026-12-17T06:16:02.361Z" },
 ]
 
 [package.optional-dependencies]
@@ -756,14 +756,14 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "patera", extras = ["dev", "prod"], specifier = ">=0.128.0" },
     { name = "patera-database", specifier = ">=0.18.0" },
-    { name = "patera-desktop", specifier = ">=0.18.0" },
+    { name = "patera-desktop", specifier = ">=0.18.3" },
     { name = "patera-migrate", specifier = ">=0.18.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "patera", extras = ["pyinstaller", "testing"], specifier = ">=0.128.0" },
-    { name = "patera-desktop", extras = ["pyinstaller"], specifier = ">=0.18.0" },
+    { name = "patera-desktop", extras = ["pyinstaller"], specifier = ">=0.18.3" },
 ]
 docs = [
     { name = "mike", git = "https://github.com/squidfunk/mike.git?rev=2d4ad799442f4592db8ad53b179bfb33db8c69ac" },
