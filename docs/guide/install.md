@@ -34,7 +34,7 @@ Plumbline starts with an empty workspace. Continue with [your first request](fir
 
 ## Update
 
-Download and run the installer of the newer version. It replaces the program and keeps your data.
+Download and run the installer of the newer version. It replaces the program and keeps your data. The [release notes](../release-notes.md) say what changed.
 
 ## Use an older version
 

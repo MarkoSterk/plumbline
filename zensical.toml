@@ -48,6 +48,7 @@ nav = [
       "guide/troubleshooting.md",
     ] },
   ] },
+  { "Release notes" = "release-notes.md" },
   { "Developers" = [
     "developers/index.md",
     "developers/architecture.md",

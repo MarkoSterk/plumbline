@@ -3,7 +3,8 @@
 Publishes the current version of Plumbline on GitHub.
 .DESCRIPTION
 Checks the repository, builds the installer, asks for confirmation, pushes main and
-creates the release vX.Y.Z with PlumblineSetup-X.Y.Z.exe.
+creates the release vX.Y.Z with PlumblineSetup-X.Y.Z.exe and its part of
+docs/release-notes.md.
 
 The release is created with the GitHub CLI (winget install GitHub.cli, then
 gh auth login). Without it, the script opens the filled-in release page, and you add
@@ -29,6 +30,9 @@ try {
     $version = Get-ProjectVersion
     $tag = "v$version"
     $installer = Get-Installer
+    # On GitHub, the links must lead to the documentation of this version.
+    $site = "https://plumbline.markosterk.com/$version"
+    $notes = (Get-ReleaseNotes $version) -replace '\]\((?!\w+:)([^)#]+?)(/index)?\.md(#[^)]*)?\)', "]($site/`$1/`$3)"
 
     # The release must hold exactly what is committed on main.
     if ((git branch --show-current) -ne "main") { throw "Switch to the branch main first." }
@@ -66,12 +70,19 @@ try {
 
     if ($gh) {
         $arguments = "release", "create", $tag, $installer, "--target", $commit,
-            "--title", "Plumbline $version", "--generate-notes"
+            "--title", "Plumbline $version", "--notes-file", "dist\release-notes.md"
         if ($Draft) { $arguments += "--draft" }
+        if (-not $DryRun) { [IO.File]::WriteAllText("$Root\dist\release-notes.md", $notes) }
         Invoke-Program gh $arguments -DryRun:$DryRun
         return
     }
-    $page = "$url/releases/new?tag=$tag&target=main&title=Plumbline%20$version"
+    $page = "$url/releases/new?tag=$tag&target=main&title=Plumbline%20$version&body="
+    # Windows does not open addresses of more than about 2000 characters.
+    $body = [uri]::EscapeDataString($notes)
+    if ($page.Length + $body.Length -gt 2000) {
+        $body = [uri]::EscapeDataString("[Release notes]($site/release-notes/#$version)")
+    }
+    $page += $body
     Write-Host "The GitHub CLI is not installed, so the release is finished in the browser:"
     Write-Host "  $page"
     Write-Host "  Add $installer, then choose Publish release."

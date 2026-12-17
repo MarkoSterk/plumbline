@@ -42,6 +42,18 @@ This builds the program and then `dist/installer/PlumblineSetup-X.Y.Z.exe`, with
 
 ## Release a version
 
+Describe every change that users notice in `docs/release-notes.md`, in the same commit as the change. Collect them at the top of the list, below a heading that you add after each release:
+
+```markdown
+## Unreleased
+
+### Fixed
+
+- What was wrong, and that it works now.
+```
+
+Use the headings **New**, **Changed** and **Fixed**, and write for people who use the program.
+
 The PowerShell scripts in `scripts/` do the steps of a release. Run them from the project folder:
 
 ```powershell
@@ -52,13 +64,13 @@ scripts\release.ps1
 
 | Script | What it does |
 | --- | --- |
-| `bump-version.ps1` | Raises the `major`, `minor` or `patch` number (`patch` if you name none), or sets `-Version 1.0.0`. It changes `pyproject.toml`, `uv.lock` and `USER_AGENT` in `.env` and `desktop.env`, and commits these files. |
+| `bump-version.ps1` | Raises the `major`, `minor` or `patch` number (`patch` if you name none), or sets `-Version 1.0.0`. It changes `pyproject.toml`, `uv.lock` and `USER_AGENT` in `.env` and `desktop.env`, gives the heading **Unreleased** in the release notes the new version and the date, and commits these files. It stops when there are no notes. |
 | `build.ps1` | [Runs the tests](testing.md) and builds the installer. `-SkipTests` leaves out the tests. |
-| `release.ps1` | Checks that everything is committed on `main` and that the version is new, runs `build.ps1`, and asks before it pushes `main` and creates the release `vX.Y.Z` with the installer. |
+| `release.ps1` | Checks that everything is committed on `main` and that the version is new, runs `build.ps1`, and asks before it pushes `main` and creates the release `vX.Y.Z` with the installer and the notes of this version. |
 
 `-DryRun` makes the checks and shows the commands, but builds, pushes and publishes nothing. To try the installer as an update over the version before, run `build.ps1` first and then `release.ps1 -SkipBuild`, which publishes the installer you tried.
 
-`release.ps1` creates the release with the [GitHub CLI](https://cli.github.com), with notes that GitHub makes from the changes. Install it once, and sign in:
+`release.ps1` creates the release with the [GitHub CLI](https://cli.github.com). Install it once, and sign in:
 
 ```powershell
 winget install GitHub.cli

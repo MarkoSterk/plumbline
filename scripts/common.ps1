@@ -21,5 +21,16 @@ function Get-ProjectVersion {
     $Matches[1]
 }
 
+# The text below a heading such as "0.2.1" or "Unreleased" in the release notes.
+function Get-ReleaseNotes {
+    param([string]$Heading)
+    $file = "docs/release-notes.md"
+    $text = [IO.File]::ReadAllText((Join-Path $Root $file)) -replace "`r`n", "`n"
+    $pattern = "(?ms)^## $([regex]::Escape($Heading))(?![\w.])[^\n]*\n(.*?)(?=^## |\z)"
+    $notes = [regex]::Match($text, $pattern).Groups[1].Value.Trim()
+    if (-not $notes) { throw "Describe the changes below the heading '## $Heading' in $file first, and commit it." }
+    $notes
+}
+
 # The installer of the version in pyproject.toml.
 function Get-Installer { Join-Path $Root "dist\installer\PlumblineSetup-$(Get-ProjectVersion).exe" }

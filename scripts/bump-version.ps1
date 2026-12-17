@@ -3,6 +3,7 @@
 Raises the version of Plumbline and commits the change.
 .DESCRIPTION
 Changes the version in pyproject.toml and uv.lock, and in USER_AGENT in .env and desktop.env.
+In docs/release-notes.md, the heading "Unreleased" becomes the new version with today's date.
 .PARAMETER Part
 The number to raise: major, minor or patch.
 .PARAMETER Version
@@ -40,15 +41,18 @@ try {
     }
     if ([version]$Version -le $old) { throw "$Version is not newer than $old." }
     Write-Host "Version $old -> $Version"
+    Write-Host "Release notes:`n$(Get-ReleaseNotes Unreleased)`n"
     if ($DryRun) { return }
 
     $new = [version]$Version
     $agent = '(?m)^(PATERA_HTTP_SENDER__USER_AGENT=Plumbline/)[\d.]+', "`${1}$($new.Major).$($new.Minor)"
+    $today = (Get-Date).ToString("d MMMM yyyy", [cultureinfo]::InvariantCulture)
     $changes = [ordered]@{
-        "pyproject.toml" = '(?m)^(version = ")[\d.]+', "`${1}$Version"
-        "uv.lock"        = '(?m)^(name = "plumbline"\r?\nversion = ")[\d.]+', "`${1}$Version"
-        ".env"           = $agent
-        "desktop.env"    = $agent
+        "pyproject.toml"        = '(?m)^(version = ")[\d.]+', "`${1}$Version"
+        "uv.lock"               = '(?m)^(name = "plumbline"\r?\nversion = ")[\d.]+', "`${1}$Version"
+        ".env"                  = $agent
+        "desktop.env"           = $agent
+        "docs/release-notes.md" = '(?m)^## Unreleased\b[^\r\n]*', "## $Version <small>$today</small> { #$Version }"
     }
     $files = @($changes.Keys)
 
