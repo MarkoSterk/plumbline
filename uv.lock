@@ -619,7 +619,7 @@ wheels = [
 
 [[package]]
 name = "patera"
-version = "0.128.0"
+version = "0.128.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -631,9 +631,9 @@ dependencies = [
     { name = "python-multipart" },
     { name = "werkzeug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8e/8f/23a5ef58c298b5b71e34977cf1b5561398dbe8105b570f97cd936a83aa70/patera-0.128.0.tar.gz", hash = "sha256:1a9c616c609c2106c5db10f00b97ebe851536b67b1b997334aa184717e2f4c7a", size = 371304, upload-time = "2026-12-09T12:15:43.859Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/36/6f/362e99da2fa6dd433d1334edf87cc63c3cd5862eafdfba71a5588e28fb79/patera-0.128.3.tar.gz", hash = "sha256:5365c92c2211fa3bbe5b26bac24151d1ce67c098f3e210251d9c049eb3668b00", size = 371400, upload-time = "2026-12-17T06:15:49.671Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/38/74/e890a3a65c9efdd4521d68de517cdb1c1840002c1afe481b88ed8d7a0b2d/patera-0.128.0-py3-none-any.whl", hash = "sha256:27388a45b44e54b0d17bd914833925b43c093013e47e76367c76a66a3196b412", size = 387912, upload-time = "2026-12-09T12:15:42.266Z" },
+    { url = "https://files.pythonhosted.org/packages/88/08/04e67c1f28109dd2e178b8321a6731dee448d311af12a563a290cd001700/patera-0.128.3-py3-none-any.whl", hash = "sha256:96366b4351930b63959476cd355d986c2b85db9a85320dd816cbc974b7536125", size = 388029, upload-time = "2026-12-17T06:15:50.871Z" },
 ]
 
 [package.optional-dependencies]
@@ -656,16 +656,16 @@ testing = [
 
 [[package]]
 name = "patera-database"
-version = "0.18.0"
+version = "0.18.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "patera" },
     { name = "sqlalchemy", extra = ["asyncio"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/9c/1029dbc37641a6c8f5c4339468fd1af986eb02373a6ac0bfa9e50be5a6ef/patera_database-0.18.0.tar.gz", hash = "sha256:0bba788ee3e6a6eccaa147d3b0f9aff148da28ac2b8601ffaa8bfff0bb90b193", size = 18884, upload-time = "2026-12-09T12:15:53.568Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e5/cd/cefa6b747914989751e6c04296300418106964f45697bb5900c516bb5916/patera_database-0.18.3.tar.gz", hash = "sha256:d04d2712f2bfe9ad9f0d3a1bf37ef90b10ef1059702e8695d85ada0477dcb638", size = 18892, upload-time = "2026-12-17T06:15:58.94Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/a7/58ea4b64860e52ec2166641afaa1926d927e6cac4e52e5c3f908baeb163d/patera_database-0.18.0-py3-none-any.whl", hash = "sha256:a962034e42c78ff7deabd59bac1c2af77bce315aa45acbb8201ebe9577961950", size = 23589, upload-time = "2026-12-09T12:15:52.451Z" },
+    { url = "https://files.pythonhosted.org/packages/77/12/37b1bf1d155f82dbc1850928d1c3e4a7e154ac75b3b7dc0fce370a0c008c/patera_database-0.18.3-py3-none-any.whl", hash = "sha256:fabd55fb07755f5ca3b95b4b77b7d11c8ad4f80b2231db730debb3527a76619d", size = 23587, upload-time = "2026-12-17T06:15:59.672Z" },
 ]
 
 [[package]]
@@ -690,16 +690,16 @@ pyinstaller = [
 
 [[package]]
 name = "patera-migrate"
-version = "0.18.0"
+version = "0.18.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "patera" },
     { name = "patera-database" },
     { name = "pyway" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/f0/642e4734da979acc671e25fa5edc6a5db8b40b01daf756cccf881e5ec023/patera_migrate-0.18.0.tar.gz", hash = "sha256:90c8058598fca6499e21b6d307219a7be2f45a760ca8f900f59b7a9b4f64e3f4", size = 8545, upload-time = "2026-12-09T12:16:18.574Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/16/cf8d8fd490b7c8c5a577d58f0f119ff8e5b49ac016a97e61de8f57f19903/patera_migrate-0.18.3.tar.gz", hash = "sha256:3de422baa00a6b6566c6ce1e6507ac6c14d15154b067fd53f763fa1406017c67", size = 8544, upload-time = "2026-12-17T06:16:21.616Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/fd/92c5a0fc79955fac5a80cc072bd30f2a78f751d03d00a3f6fd584dd4fec9/patera_migrate-0.18.0-py3-none-any.whl", hash = "sha256:2b59f512fdbcf4da9f21644794a8911ccf22ef8f46612fb197f5de6f243ab212", size = 9740, upload-time = "2026-12-09T12:16:17.337Z" },
+    { url = "https://files.pythonhosted.org/packages/da/44/d0675cf2fe1ab8139b5dd281e8a79274ed04fd940451bedd0545fce7db66/patera_migrate-0.18.3-py3-none-any.whl", hash = "sha256:f92f6d060415a8f31e6c8c266aefdf88232327c6e537982cadcb60b5ef15ac2f", size = 9739, upload-time = "2026-12-17T06:16:22.428Z" },
 ]
 
 [[package]]
@@ -754,15 +754,15 @@ docs = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
-    { name = "patera", extras = ["dev", "prod"], specifier = ">=0.128.0" },
-    { name = "patera-database", specifier = ">=0.18.0" },
+    { name = "patera", extras = ["dev", "prod"], specifier = ">=0.128.3" },
+    { name = "patera-database", specifier = ">=0.18.3" },
     { name = "patera-desktop", specifier = ">=0.18.3" },
-    { name = "patera-migrate", specifier = ">=0.18.0" },
+    { name = "patera-migrate", specifier = ">=0.18.3" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "patera", extras = ["pyinstaller", "testing"], specifier = ">=0.128.0" },
+    { name = "patera", extras = ["pyinstaller", "testing"], specifier = ">=0.128.3" },
     { name = "patera-desktop", extras = ["pyinstaller"], specifier = ">=0.18.3" },
 ]
 docs = [

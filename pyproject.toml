@@ -6,16 +6,16 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "httpx>=0.29.0",
-    "patera-database>=0.18.0",
+    "patera-database>=0.18.3",
     "patera-desktop>=0.18.3",
-    "patera-migrate>=0.18.0",
-    "patera[dev,prod]>=0.128.0",
+    "patera-migrate>=0.18.3",
+    "patera[dev,prod]>=0.128.3",
 ]
 
 [dependency-groups]
 dev = [
     "patera-desktop[pyinstaller]>=0.18.3",
-    "patera[pyinstaller,testing]>=0.128.0",
+    "patera[pyinstaller,testing]>=0.128.3",
 ]
 docs = [
     "mike @ git+https://github.com/squidfunk/mike.git@2d4ad799442f4592db8ad53b179bfb33db8c69ac",
