@@ -2,6 +2,12 @@
 
 What changed in each version of Plumbline, newest first. To update, or to go back to an older version, see [Install Plumbline](guide/install.md#update).
 
+## Unreleased
+
+### Fixed
+
+- On macOS, Plumbline started new copies of itself without end. It now starts once.
+
 ## 0.3.0 <small>18 December 2026</small> { #0.3.0 }
 
 ### New

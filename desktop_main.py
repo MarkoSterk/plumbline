@@ -1,16 +1,19 @@
 """The start of the packaged program. desktop.spec builds it."""
 
 import ctypes
+import multiprocessing
 import os
 import subprocess
 import sys
 
-from patera.desktop import run_in_window
 
-from app import App
-from app.services.schema_guard import SchemaGuard
+def main() -> None:
+    # Imported here, so that a helper process (see below) does not load the application.
+    from patera.desktop import run_in_window
 
-if __name__ == "__main__":
+    from app import App
+    from app.services.schema_guard import SchemaGuard
+
     if sys.platform.startswith("linux"):
         # The Linux program comes with Qt only. Without this, pywebview tries GTK first.
         os.environ.setdefault("PYWEBVIEW_GUI", "qt")
@@ -32,3 +35,12 @@ if __name__ == "__main__":
             script = "on run argv\ndisplay alert \"Plumbline\" message (item 1 of argv) as critical\nend run"
             subprocess.run(["osascript", "-e", script, text], check=False)
         raise SystemExit(1) from error
+
+
+if __name__ == "__main__":
+    # multiprocessing starts helper processes, such as its resource tracker on
+    # macOS and Linux, with sys.executable: in the packaged program, that is
+    # the program itself. This runs the helper and stops, instead of starting
+    # another copy of Plumbline, which would start a helper of its own, and so on.
+    multiprocessing.freeze_support()
+    main()
