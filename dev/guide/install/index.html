@@ -570,6 +570,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#install-on-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install on macOS
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install on Linux
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#update" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1645,7 +1667,7 @@
   <span class="md-ellipsis">
     
   
-  Build the Windows program
+  Build the program
 
     
   </span>
@@ -1745,6 +1767,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#install-on-macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install on macOS
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install on Linux
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#update" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1823,7 +1867,7 @@
 
 
 <h1 id="install-plumbline">Install Plumbline<a class="headerlink" href="#install-plumbline" title="Permanent link">&para;</a></h1>
-<p>Plumbline has an installer for 64-bit Windows. On macOS and Linux you can <a href="../../developers/">run it from source</a>.</p>
+<p>Plumbline runs on 64-bit Windows, on macOS 11 or newer, and on 64-bit Linux. You can also <a href="../../developers/">run it from source</a>.</p>
 <h2 id="install-on-windows">Install on Windows<a class="headerlink" href="#install-on-windows" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">You are reading about the development version</p>
@@ -1839,14 +1883,31 @@
 <p class="admonition-title">Windows may show a warning</p>
 <p>The installer is not signed with a certificate, so Windows SmartScreen can say that it protected your PC. If you downloaded the file with the link on this page, choose <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
 </div>
+<h2 id="install-on-macos">Install on macOS<a class="headerlink" href="#install-on-macos" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Download the disk image for your Mac from the <a href="https://plumbline.markosterk.com/latest/guide/install/">page of the latest release</a>.</li>
+<li>Open it and drag <strong>Plumbline</strong> onto <strong>Applications</strong>.</li>
+<li>Start Plumbline from the Applications folder.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">macOS may refuse to open it</p>
+<p>Plumbline is not signed with an Apple certificate, so the first start can say that macOS cannot check it for malicious software. Choose <strong>Done</strong>, then open <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, and choose <strong>Open Anyway</strong> next to the message about Plumbline. macOS asks once more; after that, Plumbline starts as usual.</p>
+</div>
+<h2 id="install-on-linux">Install on Linux<a class="headerlink" href="#install-on-linux" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Download the archive for Linux from the <a href="https://plumbline.markosterk.com/latest/guide/install/">page of the latest release</a>.</li>
+<li>Unpack it where you keep programs, for example in your home folder: <code>tar -xzf Plumbline-*-linux-x86_64.tar.gz -C ~/.local/opt</code> (create that folder first).</li>
+<li>Start <code>Plumbline/Plumbline</code> in the unpacked folder.</li>
+</ol>
+<p>The Linux program needs a 64-bit Linux at least as new as Ubuntu 22.04, with a graphical desktop.</p>
 <p>Plumbline starts with an empty workspace. Continue with <a href="../first-request/">your first request</a>.</p>
 <h2 id="update">Update<a class="headerlink" href="#update" title="Permanent link">&para;</a></h2>
-<p>Download and run the installer of the newer version. It replaces the program and keeps your data. The <a href="../../release-notes/">release notes</a> say what changed.</p>
+<p>Download and run the installer of the newer version. It replaces the program and keeps your data. On macOS, drag the newer Plumbline onto <strong>Applications</strong> and choose to replace it. On Linux, replace the folder <code>Plumbline</code> with the newer one. The <a href="../../release-notes/">release notes</a> say what changed.</p>
 <h2 id="use-an-older-version">Use an older version<a class="headerlink" href="#use-an-older-version" title="Permanent link">&para;</a></h2>
 <p>Every version stays available with its own installer:</p>
 <ol>
 <li>Choose the version in the list at the top of this page, next to the title, and download its installer with the button. The installers are also in the <a href="https://github.com/MarkoSterk/plumbline/releases">list of all releases</a>, under <strong>Assets</strong>.</li>
-<li>Close Plumbline and run the installer. You don't need to uninstall the newer version. The installer asks before it replaces it, and your data stays.</li>
+<li>Close Plumbline and run the installer. You don't need to uninstall the newer version. The installer asks before it replaces it, and your data stays. On macOS and Linux, replace the program as for an <a href="#update">update</a>.</li>
 <li>Start Plumbline.</li>
 </ol>
 <p>Only one version can be installed at a time.</p>
@@ -1854,7 +1915,7 @@
 <p>Some updates change how Plumbline stores data, and a version from before such an update cannot read it. It then says so and changes nothing. You can install the newer version again and continue as before.</p>
 <p>Or continue with the copy that Plumbline made right before the update. It does not have what you changed after that:</p>
 <ol>
-<li>Close Plumbline and open the folder <code>%APPDATA%\Plumbline</code>.</li>
+<li>Close Plumbline and open <a href="#uninstall">its data folder</a>, such as <code>%APPDATA%\Plumbline</code> on Windows.</li>
 <li>Rename <code>plumbline.db</code>, for example to <code>plumbline-newer.db</code>. Keep it: the newer version needs it if you want to go back.</li>
 <li>Rename the copy that the message names, such as <code>plumbline-before-update-03.00.db</code>, to <code>plumbline.db</code>.</li>
 </ol>
@@ -1863,7 +1924,8 @@
 <p>Before you go back, <a href="../import-export/#export-everything">export everything</a> in the newer version. You can then import it in the older one, unless the older version does not know something in it.</p>
 </div>
 <h2 id="uninstall">Uninstall<a class="headerlink" href="#uninstall" title="Permanent link">&para;</a></h2>
-<p>Uninstall Plumbline in the Windows settings, under <strong>Apps</strong>. Your data stays in <code>%APPDATA%\Plumbline</code>, so that you can install the program again later and continue. If you don't need it any more, delete that folder too.</p>
+<p>Uninstall Plumbline in the Windows settings, under <strong>Apps</strong>. On macOS, move Plumbline from the Applications folder to the Trash. On Linux, delete the folder <code>Plumbline</code>.</p>
+<p>Your data stays, so that you can install the program again later and continue: in <code>%APPDATA%\Plumbline</code> on Windows, <code>~/Library/Application Support/Plumbline</code> on macOS and <code>~/.local/share/Plumbline</code> on Linux. If you don't need it any more, delete that folder too.</p>
 
 
 

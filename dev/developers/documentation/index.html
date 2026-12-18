@@ -1513,7 +1513,7 @@
   <span class="md-ellipsis">
     
   
-  Build the Windows program
+  Build the program
 
     
   </span>
@@ -1798,12 +1798,12 @@
 </tr>
 </tbody>
 </table>
-<p>On the <a href="../../guide/install/">installation page</a>, the download button leads to the installer of the version shown. The page gets the version from Zensical's macros. They are on only for pages that begin with <code>render_macros: true</code>, because elsewhere <code>{{name}}</code> stands for a variable of Plumbline.</p>
+<p>On the <a href="../../guide/install/">installation page</a>, the download buttons lead to the files of the release of the version shown. The page gets the version from Zensical's macros. They are on only for pages that begin with <code>render_macros: true</code>, because elsewhere <code>{{name}}</code> stands for a variable of Plumbline.</p>
 <h2 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h2>
 <p>The workflow <code>.github/workflows/docs.yml</code> publishes by itself:</p>
 <ul>
 <li>A push to <code>main</code> that changes the documentation updates <code>dev</code>. You can also start this on GitHub, under <strong>Actions</strong>, <strong>Documentation</strong>, <strong>Run workflow</strong>.</li>
-<li>Publishing a <a href="../packaging/#release-a-version">release</a> adds its version and makes it <code>latest</code>. This fails when the release has no installer, because the download button would lead nowhere. Add the installer to the release and run the workflow again.</li>
+<li>Publishing a <a href="../packaging/#release-a-version">release</a> adds its version and makes it <code>latest</code>. This fails when the release has no Windows installer, because the download button would lead nowhere. The workflow <strong>Release</strong> adds it; if it is missing, add it to the release and run the workflow <strong>Documentation</strong> again.</li>
 </ul>
 <p>Changes on <code>main</code> don't reach a released version. To correct one, check out its tag, change the pages and publish it again:</p>
 <div class="language-sh highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--group<span class="w"> </span>docs<span class="w"> </span>mike<span class="w"> </span>deploy<span class="w"> </span>--push<span class="w"> </span>--update-aliases<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span>latest
@@ -1857,7 +1857,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../packaging/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Build the Windows program">
+          <a href="../packaging/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Build the program">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -1867,7 +1867,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Build the Windows program
+                Build the program
               </div>
             </div>
           </a>

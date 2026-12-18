@@ -33,7 +33,7 @@
     
     
       
-        <title>Build the Windows program - Plumbline</title>
+        <title>Build the program - Plumbline</title>
       
     
     
@@ -129,7 +129,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Build the Windows program
+              Build the program
             
           </span>
         </div>
@@ -1524,7 +1524,7 @@
   <span class="md-ellipsis">
     
   
-  Build the Windows program
+  Build the program
 
     
   </span>
@@ -1541,7 +1541,7 @@
   <span class="md-ellipsis">
     
   
-  Build the Windows program
+  Build the program
 
     
   </span>
@@ -1567,6 +1567,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#build-on-this-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Build on this computer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-program" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1578,10 +1589,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-installer" class="md-nav__link">
+  <a href="#the-windows-installer" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The installer
+        The Windows installer
       </span>
     </span>
   </a>
@@ -1684,6 +1695,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#build-on-this-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Build on this computer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-program" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1695,10 +1717,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-installer" class="md-nav__link">
+  <a href="#the-windows-installer" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The installer
+        The Windows installer
       </span>
     </span>
   </a>
@@ -1744,36 +1766,83 @@
   
 
 
-<h1 id="build-the-windows-program">Build the Windows program<a class="headerlink" href="#build-the-windows-program" title="Permanent link">&para;</a></h1>
+<h1 id="build-the-program">Build the program<a class="headerlink" href="#build-the-program" title="Permanent link">&para;</a></h1>
+<p>Plumbline is packaged with PyInstaller, which only builds for the system it runs on. Build on each system yourself, or let <a href="#release-a-version">GitHub build all of them</a> for a release.</p>
+<h2 id="build-on-this-computer">Build on this computer<a class="headerlink" href="#build-on-this-computer" title="Permanent link">&para;</a></h2>
+<p>Run the build script of your shell from the project folder:</p>
+<div class="language-sh highlight"><pre><span></span><code>scripts/build.sh
+</code></pre></div>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">scripts</span><span class="p">\</span><span class="n">build</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p><code>build.sh</code> runs on macOS and Linux, and in Git Bash on Windows. <code>build.ps1</code> runs in PowerShell on Windows, and in <a href="https://learn.microsoft.com/powershell/scripting/install/installing-powershell">PowerShell 7</a> on macOS and Linux. Both <a href="../testing/">run the tests</a> and then build, in <code>dist/installer</code>:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Result</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>PlumblineSetup-X.Y.Z.exe</code>, the installer</td>
+<td><a href="https://jrsoftware.org/isdl.php">Inno Setup</a></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>Plumbline-X.Y.Z-macos-arm64.dmg</code> (or <code>x86_64</code> on an Intel Mac), a disk image with <code>Plumbline.app</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>Plumbline-X.Y.Z-linux-x86_64.tar.gz</code>, the folder <code>Plumbline</code></td>
+<td>The libraries of Qt, see below</td>
+</tr>
+</tbody>
+</table>
+<p>The version comes from <code>pyproject.toml</code>. <code>--skip-tests</code> (<code>-SkipTests</code> in PowerShell) leaves out the tests.</p>
+<div class="admonition note">
+<p class="admonition-title">Linux</p>
+<p>The Linux program shows its window with Qt, which <code>uv sync</code> installs on Linux only. PyInstaller loads Qt while it builds, so Qt's system libraries must be there. On Ubuntu:</p>
+<div class="language-sh highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libglib2.0-0<span class="w"> </span>libegl1<span class="w"> </span>libgl1<span class="w"> </span>libxkbcommon0<span class="w"> </span>libxkbcommon-x11-0<span class="w"> </span>libfontconfig1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libdbus-1-3<span class="w"> </span>libnss3<span class="w"> </span>libxcomposite1<span class="w"> </span>libxdamage1<span class="w"> </span>libxfixes3<span class="w"> </span>libxrandr2<span class="w"> </span>libxtst6<span class="w"> </span>libxkbfile1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libminizip1<span class="w"> </span>libopus0<span class="w"> </span>libsnappy1v5<span class="w"> </span>libwebp7<span class="w"> </span>libwebpdemux2<span class="w"> </span>libwebpmux3<span class="w"> </span>liblcms2-2
+</code></pre></div>
+<p>The program runs on Linux systems at least as new as the one it was built on. Releases are built on Ubuntu 22.04.</p>
+</div>
 <h2 id="the-program">The program<a class="headerlink" href="#the-program" title="Permanent link">&para;</a></h2>
+<p>The build scripts first package the program, which you can also do alone:</p>
 <div class="language-sh highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>patera<span class="w"> </span>cli<span class="w"> </span>desktop:package
 </code></pre></div>
-<p>This makes the folder <code>dist/desktop/Plumbline</code> with <code>Plumbline.exe</code> and the folder <code>_internal</code>. The program needs both, so always move or copy the whole folder.</p>
-<p>The build uses PyInstaller with <code>desktop.spec</code>, and the settings in <code>desktop.env</code>. The program starts with <code>desktop_main.py</code>, which shows a message when Plumbline cannot start. PyInstaller cannot see modules that are imported by name, such as database drivers; add them to <code>HIDDEN_IMPORTS</code> in <code>desktop.spec</code>.</p>
+<p>This makes <code>dist/desktop/Plumbline</code>: the program and the folder <code>_internal</code>, which it needs, so always move or copy the whole folder. On macOS it also makes <code>dist/desktop/Plumbline.app</code>.</p>
+<p>The build uses PyInstaller with <code>desktop.spec</code>, and the settings in <code>desktop.env</code>. The program starts with <code>desktop_main.py</code>, which shows a message on Windows when Plumbline cannot start. PyInstaller cannot see modules that are imported by name, such as database drivers; add them to <code>HIDDEN_IMPORTS</code> in <code>desktop.spec</code>. The macOS app takes its icon from <code>app/static/plumbline.icns</code>, and Windows from <code>plumbline.ico</code>.</p>
 <p>The program differs from running the source in a few ways:</p>
 <ul>
-<li>Its data, logs and <code>settings.env</code> are in <code>%APPDATA%\Plumbline</code>.</li>
+<li>Its data, logs and <code>settings.env</code> are in its data folder: <code>%APPDATA%\Plumbline</code> on Windows, <code>~/Library/Application Support/Plumbline</code> on macOS and <code>~/.local/share/Plumbline</code> on Linux.</li>
 <li>It applies new migrations at the start.</li>
 <li>It cannot run Python tests, because it has no Python interpreter to start.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Test a build without touching your data</p>
-<p>Start the program from a terminal in which <code>APPDATA</code> points to an empty folder. If it does not start, read the files in <code>Plumbline\logs</code> there.</p>
+<p>Start the program from a terminal in which the data folder is somewhere else. If it does not start, read the files in <code>Plumbline/logs</code> there.</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="nv">$env:APPDATA</span> <span class="p">=</span> <span class="s2">"C:\temp\plumbline-test"</span>
 <span class="n">dist</span><span class="p">\</span><span class="n">desktop</span><span class="p">\</span><span class="n">Plumbline</span><span class="p">\</span><span class="n">Plumbline</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div>
+<div class="language-sh highlight"><pre><span></span><code><span class="nv">HOME</span><span class="o">=</span>/tmp/plumbline-test<span class="w"> </span>dist/desktop/Plumbline.app/Contents/MacOS/Plumbline<span class="w">   </span><span class="c1"># macOS</span>
+<span class="nv">XDG_DATA_HOME</span><span class="o">=</span>/tmp/plumbline-test<span class="w"> </span>dist/desktop/Plumbline/Plumbline<span class="w">             </span><span class="c1"># Linux</span>
+</code></pre></div>
 </div>
-<h2 id="the-installer">The installer<a class="headerlink" href="#the-installer" title="Permanent link">&para;</a></h2>
-<p>Install <a href="https://jrsoftware.org/isdl.php">Inno Setup</a> first, then run:</p>
+<h2 id="the-windows-installer">The Windows installer<a class="headerlink" href="#the-windows-installer" title="Permanent link">&para;</a></h2>
 <div class="language-sh highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>patera<span class="w"> </span>cli<span class="w"> </span>installer:build
 </code></pre></div>
-<p>This builds the program and then <code>dist/installer/PlumblineSetup-X.Y.Z.exe</code>, with the version in its name, as described in <code>installer.iss</code>.</p>
+<p>This is what the build scripts run on Windows. It packages the program and then builds <code>dist/installer/PlumblineSetup-X.Y.Z.exe</code>, as described in <code>installer.iss</code>.</p>
 <ul>
-<li>The version comes from <code>pyproject.toml</code>.</li>
 <li>A newer installer replaces the program in place. Windows recognizes it by the <code>AppId</code> in <code>installer.iss</code>, so never change that.</li>
 <li>An older installer asks before it replaces a newer version.</li>
 <li>Uninstalling leaves the data of the user alone.</li>
 </ul>
+<p>The macOS app has its own identifier, <code>BUNDLE_ID</code> in <code>desktop.spec</code>. Never change that either.</p>
 <h2 id="release-a-version">Release a version<a class="headerlink" href="#release-a-version" title="Permanent link">&para;</a></h2>
 <p>Describe every change that users notice in <code>docs/release-notes.md</code>, in the same commit as the change. Collect them at the top of the list, below a heading that you add after each release:</p>
 <div class="language-markdown highlight"><pre><span></span><code><span class="gu">## Unreleased</span>
@@ -1783,7 +1852,12 @@
 <span class="k">-</span><span class="w"> </span>What was wrong, and that it works now.
 </code></pre></div>
 <p>Use the headings <strong>New</strong>, <strong>Changed</strong> and <strong>Fixed</strong>, and write for people who use the program.</p>
-<p>The PowerShell scripts in <code>scripts/</code> do the steps of a release. Run them from the project folder:</p>
+<p>The scripts in <code>scripts/</code> do the steps of a release. Run them from the project folder, the <code>.sh</code> scripts on macOS and Linux:</p>
+<div class="language-sh highlight"><pre><span></span><code>scripts/bump-version.sh<span class="w"> </span>minor
+scripts/release.sh<span class="w"> </span>--dry-run
+scripts/release.sh
+</code></pre></div>
+<p>or the <code>.ps1</code> scripts in PowerShell:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span class="n">scripts</span><span class="p">\</span><span class="n">bump-version</span><span class="p">.</span><span class="n">ps1</span> <span class="n">minor</span>
 <span class="n">scripts</span><span class="p">\</span><span class="n">release</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-DryRun</span>
 <span class="n">scripts</span><span class="p">\</span><span class="n">release</span><span class="p">.</span><span class="n">ps1</span>
@@ -1797,26 +1871,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bump-version.ps1</code></td>
-<td>Raises the <code>major</code>, <code>minor</code> or <code>patch</code> number (<code>patch</code> if you name none), or sets <code>-Version 1.0.0</code>. It changes <code>pyproject.toml</code>, <code>uv.lock</code> and <code>USER_AGENT</code> in <code>.env</code> and <code>desktop.env</code>, gives the heading <strong>Unreleased</strong> in the release notes the new version and the date, and commits these files. It stops when there are no notes.</td>
+<td><code>bump-version</code></td>
+<td>Raises the <code>major</code>, <code>minor</code> or <code>patch</code> number (<code>patch</code> if you name none), or sets an exact version (<code>--version 1.0.0</code>, <code>-Version 1.0.0</code>). It changes <code>pyproject.toml</code>, <code>uv.lock</code> and <code>USER_AGENT</code> in <code>.env</code> and <code>desktop.env</code>, gives the heading <strong>Unreleased</strong> in the release notes the new version and the date, and commits these files. It stops when there are no notes.</td>
 </tr>
 <tr>
-<td><code>build.ps1</code></td>
-<td><a href="../testing/">Runs the tests</a> and builds the installer. <code>-SkipTests</code> leaves out the tests.</td>
+<td><code>build</code></td>
+<td>Runs the tests and builds for this computer, <a href="#build-on-this-computer">see above</a>. A release does not need it.</td>
 </tr>
 <tr>
-<td><code>release.ps1</code></td>
-<td>Checks that everything is committed on <code>main</code> and that the version is new, runs <code>build.ps1</code>, and asks before it pushes <code>main</code> and creates the release <code>vX.Y.Z</code> with the installer and the notes of this version.</td>
+<td><code>release</code></td>
+<td>Checks that everything is committed on <code>main</code>, that the version is new and has release notes, and runs the tests. Then it asks before it pushes <code>main</code> and the tag <code>vX.Y.Z</code>.</td>
 </tr>
 </tbody>
 </table>
-<p><code>-DryRun</code> makes the checks and shows the commands, but builds, pushes and publishes nothing. To try the installer as an update over the version before, run <code>build.ps1</code> first and then <code>release.ps1 -SkipBuild</code>, which publishes the installer you tried.</p>
-<p><code>release.ps1</code> creates the release with the <a href="https://cli.github.com">GitHub CLI</a>. Install it once, and sign in:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="n">GitHub</span><span class="p">.</span><span class="nb">cli</span>
-<span class="n">gh</span> <span class="n">auth</span> <span class="n">login</span>
-</code></pre></div>
-<p>Without it, the script opens the filled-in release page and the folder of the installer. Add the installer there and choose <strong>Publish release</strong>. With it, <code>-Draft</code> creates a draft to look at first.</p>
-<p>Every version keeps its tag, release and installer, so users can <a href="../../guide/install/#use-an-older-version">install an older one</a>. Never delete or replace a release: raise the version instead. The release also publishes the <a href="../documentation/#versions">documentation of its version</a>, with a button that downloads <code>PlumblineSetup-X.Y.Z.exe</code> from the release. So the installer must be in the release, under exactly this name, when you publish it.</p>
+<p>The dry run makes the checks and shows the commands, but pushes nothing.</p>
+<p>The tag starts the workflow <strong>Release</strong> on GitHub (<code>.github/workflows/release.yml</code>). It runs the tests, builds the Windows installer, the macOS app for Apple and Intel processors and the Linux program, each on its own machine, and creates the release <code>vX.Y.Z</code> with them, a file of their SHA-256 checksums, and the version's part of the release notes. Then it publishes the <a href="../documentation/#versions">documentation of the version</a>. Follow it on the <strong>Actions</strong> tab of the repository. If it fails, the tag stays: fix the cause, raise the version and release again.</p>
+<p>To try the builds of all systems before a release, open the workflow <strong>Release</strong> on the <strong>Actions</strong> tab and choose <strong>Run workflow</strong>. It only builds, and the builds are under <strong>Artifacts</strong> on the page of the run.</p>
+<p>Every version keeps its tag, release and builds, so users can <a href="../../guide/install/#use-an-older-version">install an older one</a>. Never delete or replace a release: raise the version instead. The download buttons of the <a href="../../guide/install/">installation page</a> lead to the files of the release, so their names must not change.</p>
 <div class="admonition tip">
 <p class="admonition-title">If PowerShell refuses to run the scripts</p>
 <p>Allow local scripts for your user once: <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p>
