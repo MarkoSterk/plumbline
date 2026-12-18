@@ -29,7 +29,8 @@ class InstallerBuilder(Service["App"]):
         version = tomllib.loads(self.PROJECT.read_text(encoding="utf-8"))["project"]["version"]
         self.desktop.package()
         done = subprocess.run(
-            [compiler, "--quiet-progress", f"--define=AppVersion={version}", str(self.SCRIPT)],
+            # The short options, which Inno Setup 6 knows too: GitHub's Windows runners have it.
+            [compiler, "/Qp", f"/DAppVersion={version}", str(self.SCRIPT)],
             check=False,
         )
         if done.returncode != 0:
