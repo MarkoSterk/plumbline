@@ -4,6 +4,7 @@ import { Exchange } from "./exchange.js";
 import { JsonOutline } from "./json_outline.js";
 import { JsonView } from "./json_view.js";
 import { Notices } from "./notices.js";
+import { Store } from "./store.js";
 import { TextSearch } from "./text_search.js";
 import { XmlOutline } from "./xml_outline.js";
 
@@ -32,6 +33,8 @@ export class ResponseView {
     this.result = result;
     const outline = result.response && ResponseView.outline(result.response);
     this.tree = outline ? new BodyTree(outline) : null;
+    // Each new tree opens the way the "Expand/Collapse all" box was last left.
+    if (outline) outline.toggleAll(0, Store.recall("tree-expanded", true));
     if (result.error) this.section = this.section === "sent" ? "sent" : "body";
     this.draw();
   }
@@ -112,8 +115,10 @@ export class ResponseView {
         looks.length > 1 && Dom.select(looks, look, (value) => { this.look = value; this.draw(); }, { "aria-label": "Show as" }),
         Dom.h("span", { class: "type-name" }, type),
         isText && look !== "preview" && response.size > 0 && this.finder(look === "tree" ? this.tree : new TextSearch(view)),
-        look === "tree" && Dom.iconButton("⊞", "Expand all", () => this.tree.toggleAll(true)),
-        look === "tree" && Dom.iconButton("⊟", "Collapse all", () => this.tree.toggleAll(false)),
+        look === "tree" && Dom.checkbox("Expand/Collapse all", Store.recall("tree-expanded", true), (expanded) => {
+          Store.remember("tree-expanded", expanded);
+          this.tree.toggleAll(expanded);
+        }),
         Dom.h("span", { class: "spacer" }),
         isText && Dom.button("Copy", () => Notices.attempt(async () => {
           await navigator.clipboard.writeText(response.body);
