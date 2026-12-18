@@ -2,7 +2,7 @@
 
 What changed in each version of Plumbline, newest first. To update, or to go back to an older version, see [Install Plumbline](guide/install.md#update).
 
-## Unreleased
+## 0.3.0 <small>18 December 2026</small> { #0.3.0 }
 
 ### New
 
