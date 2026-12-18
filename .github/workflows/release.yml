@@ -76,9 +76,12 @@ jobs:
       - name: Build
         if: runner.os != 'Windows'
         run: scripts/build.sh --skip-tests
+      - name: Read the version
+        shell: bash
+        run: echo "VERSION=$(sed -nE 's/^version = "([0-9.]+)".*/\1/p' pyproject.toml)" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v7
         with:
-          name: plumbline-${{ matrix.name }}
+          name: plumbline-${{ env.VERSION }}-${{ matrix.name }}
           path: dist/installer/*
           if-no-files-found: error
           # The files are compressed already.
