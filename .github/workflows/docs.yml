@@ -1,5 +1,6 @@
 # Publishes the documentation on the branch gh-pages, which GitHub Pages serves:
 # main as the version "dev", and each release as its own version and as "latest".
+# The workflow "Release" calls it after it created a release.
 name: Documentation
 on:
   push:
@@ -13,6 +14,7 @@ on:
   release:
     types:
       - released
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: write

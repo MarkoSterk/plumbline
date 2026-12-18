@@ -9,6 +9,7 @@ Paths are relative to the folder of this file.
 
 import os
 import sys
+import tomllib
 
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
@@ -74,8 +75,12 @@ DESKTOP_ASSETS = []
 BINARIES = []
 # Modules left out: development tools that dependencies import optionally.
 EXCLUDES = ["mypy", "pytest", "_pytest"]
-# The program's icon (.ico on Windows, .icns on macOS), or None.
-ICON = "app/static/plumbline.ico"
+# The program's icon (.ico on Windows, .icns on macOS), or None. Linux
+# programs have no icon of their own.
+ICON = "app/static/plumbline.icns" if sys.platform == "darwin" else "app/static/plumbline.ico"
+# The identifier of the macOS app. Never change it: macOS keeps the app's
+# permissions and settings under it.
+BUNDLE_ID = "com.markosterk.plumbline"
 # True shows a console window with the program's output, handy when debugging.
 CONSOLE = False
 # True makes one executable file instead of a folder. It is unpacked again at
@@ -137,4 +142,17 @@ else:
     program = COLLECT(exe, a.binaries, a.datas, name=NAME)
 
 if sys.platform == "darwin" and not CONSOLE:
-    app = BUNDLE(program, name=f"{NAME}.app", icon=icon)
+    with open(_path("pyproject.toml"), "rb") as file:
+        version = tomllib.load(file)["project"]["version"]
+    app = BUNDLE(
+        program,
+        name=f"{NAME}.app",
+        icon=icon,
+        bundle_identifier=BUNDLE_ID,
+        version=version,
+        info_plist={
+            "CFBundleShortVersionString": version,
+            "NSHighResolutionCapable": True,
+            "LSMinimumSystemVersion": "11.0",
+        },
+    )

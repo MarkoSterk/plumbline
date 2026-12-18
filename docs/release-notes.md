@@ -8,6 +8,7 @@ What changed in each version of Plumbline, newest first. To update, or to go bac
 
 - [OpenAPI documents](guide/openapi.md) in YAML can be imported too, by their URL, as a file or pasted.
 - The [response tree](guide/responses.md#work-with-the-tree) has one **Expand All** or **Collapse All** button, next to **Copy**, in place of the **⊞** and **⊟** buttons. New responses open expanded or collapsed, the way you last left it.
+- Plumbline runs on [macOS and Linux](guide/install.md) too. Each release has a disk image for Macs with Apple or Intel processors, and an archive for 64-bit Linux, next to the Windows installer.
 
 ## 0.2.1 <small>17 December 2026</small> { #0.2.1 }
 

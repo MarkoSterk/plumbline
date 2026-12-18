@@ -28,14 +28,14 @@ Readers choose a version at the top of the site. [mike](https://zensical.org/doc
 | `0.2.0` and so on | The documentation of a release, as it was at its tag |
 | `latest` | A copy of the newest release. The site opens with it. |
 
-On the [installation page](../guide/install.md), the download button leads to the installer of the version shown. The page gets the version from Zensical's macros. They are on only for pages that begin with `render_macros: true`, because elsewhere `{{name}}` stands for a variable of Plumbline.
+On the [installation page](../guide/install.md), the download buttons lead to the files of the release of the version shown. The page gets the version from Zensical's macros. They are on only for pages that begin with `render_macros: true`, because elsewhere `{{name}}` stands for a variable of Plumbline.
 
 ## Publish
 
 The workflow `.github/workflows/docs.yml` publishes by itself:
 
 - A push to `main` that changes the documentation updates `dev`. You can also start this on GitHub, under **Actions**, **Documentation**, **Run workflow**.
-- Publishing a [release](packaging.md#release-a-version) adds its version and makes it `latest`. This fails when the release has no installer, because the download button would lead nowhere. Add the installer to the release and run the workflow again.
+- Publishing a [release](packaging.md#release-a-version) adds its version and makes it `latest`. This fails when the release has no Windows installer, because the download button would lead nowhere. The workflow **Release** adds it; if it is missing, add it to the release and run the workflow **Documentation** again.
 
 Changes on `main` don't reach a released version. To correct one, check out its tag, change the pages and publish it again:
 

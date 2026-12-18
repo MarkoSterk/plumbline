@@ -67,11 +67,11 @@ try {
     $texts = [ordered]@{}
     foreach ($file in $files) {
         $pattern, $replacement = $changes[$file]
-        $text = [IO.File]::ReadAllText("$Root\$file")
+        $text = [IO.File]::ReadAllText((Join-Path $Root $file))
         if ($text -notmatch $pattern) { throw "The version was not found in $file." }
         $texts[$file] = [regex]::new($pattern).Replace($text, $replacement, 1)
     }
-    foreach ($file in $files) { [IO.File]::WriteAllText("$Root\$file", $texts[$file]) }
+    foreach ($file in $files) { [IO.File]::WriteAllText((Join-Path $Root $file), $texts[$file]) }
 
     if (-not $NoCommit) {
         Invoke-Program git (@("commit", "--quiet", "-m", "Raise the version to $Version", "--") + $files)

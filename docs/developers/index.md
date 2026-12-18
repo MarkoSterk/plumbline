@@ -1,6 +1,6 @@
 # Run from source
 
-This part is for people who want to run Plumbline from its source code, change it, or build the installer. To use the program, see the [user guide](../guide/install.md).
+This part is for people who want to run Plumbline from its source code, change it, or build the program. To use the program, see the [user guide](../guide/install.md).
 
 Plumbline is written in Python with [Patera](https://patera.markosterk.com) and SQLite. The interface is plain HTML, CSS and JavaScript without a build step.
 
@@ -49,5 +49,5 @@ It runs at <http://localhost:4790> next to Plumbline. Choose **Import** in Plumb
 - [Architecture](architecture.md): how the code is organized
 - [Settings](settings.md): what is in `.env` and `desktop.env`
 - [Tests](testing.md)
-- [Build the Windows program](packaging.md)
+- [Build the program](packaging.md) for Windows, macOS and Linux
 - [Documentation](documentation.md): change and publish these pages

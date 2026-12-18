@@ -1,4 +1,6 @@
-# Shared by the scripts in this folder, which load it at their start.
+# Shared by the PowerShell scripts in this folder, which load it at their start.
+# The shell scripts have the same helpers in common.sh. The scripts run in
+# Windows PowerShell and in PowerShell 7 on Windows, macOS and Linux.
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
@@ -32,5 +34,26 @@ function Get-ReleaseNotes {
     $notes
 }
 
-# The installer of the version in pyproject.toml.
-function Get-Installer { Join-Path $Root "dist\installer\PlumblineSetup-$(Get-ProjectVersion).exe" }
+# The system the build is for: windows, macos or linux. Windows PowerShell has no $IsWindows.
+function Get-Platform {
+    if ($null -eq $IsWindows -or $IsWindows) { "windows" }
+    elseif ($IsMacOS) { "macos" }
+    else { "linux" }
+}
+
+# The processor the build is for: x86_64 or arm64.
+function Get-Architecture {
+    $name = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+    switch ($name) { "X64" { "x86_64" } "Arm64" { "arm64" } default { $name.ToLower() } }
+}
+
+# The file that build.ps1 makes on this system, for the version in pyproject.toml.
+function Get-ReleaseFile {
+    $version = Get-ProjectVersion
+    $name = switch (Get-Platform) {
+        "windows" { "PlumblineSetup-$version.exe" }
+        "macos" { "Plumbline-$version-macos-$(Get-Architecture).dmg" }
+        "linux" { "Plumbline-$version-linux-$(Get-Architecture).tar.gz" }
+    }
+    Join-Path (Join-Path (Join-Path $Root "dist") "installer") $name
+}

@@ -25,21 +25,22 @@ uv run patera cli desktop:run
 
 Run `migrate:migrate` again after pulling new migrations. The app refuses to start, and says so, when the database is behind.
 
-### As a Windows program
+### As a program
 
 ```sh
-uv run patera cli desktop:package
+scripts/build.sh          # macOS and Linux (or Git Bash on Windows)
+scripts\build.ps1         # Windows (or PowerShell 7 on macOS and Linux)
 ```
 
-This builds `dist/desktop/Plumbline/`: `Plumbline.exe` with the `_internal` folder it needs, so move or share the whole folder. Data, logs and an optional `settings.env` are in `%APPDATA%\Plumbline`, and new migrations are applied at the start. Settings for the program are in `desktop.env`, not `.env`. Python code in the Tests tab does not run in the packaged program.
+Both run the tests and build Plumbline for the system they run on, in `dist/installer/`:
 
-### As a Windows installer
+| System | Result |
+| --- | --- |
+| Windows | `PlumblineSetup-X.Y.Z.exe`, an installer. Needs [Inno Setup](https://jrsoftware.org/isdl.php). |
+| macOS | `Plumbline-X.Y.Z-macos-<processor>.dmg`, with `Plumbline.app` |
+| Linux | `Plumbline-X.Y.Z-linux-<processor>.tar.gz`, with the folder `Plumbline` |
 
-```sh
-uv run patera cli installer:build
-```
-
-This packages the program and builds `dist/installer/PlumblineSetup-X.Y.Z.exe` from `installer.iss`. It needs [Inno Setup](https://jrsoftware.org/isdl.php). The version comes from `pyproject.toml`: raise it for every release. Running a newer installer updates the program, and uninstalling keeps the data in `%APPDATA%\Plumbline`.
+PyInstaller only builds for the system it runs on. For a release, GitHub builds all of them: pushing a tag such as `v0.3.0` (`scripts/release.sh` or `scripts/release.ps1`) starts [the workflow Release](.github/workflows/release.yml), which builds on Windows, macOS and Linux and publishes the release. The program keeps its data, logs and an optional `settings.env` in `%APPDATA%\Plumbline`, `~/Library/Application Support/Plumbline` or `~/.local/share/Plumbline`, and applies new migrations at the start. Settings for the program are in `desktop.env`, not `.env`. Python code in the Tests tab does not run in the packaged program. See [Build the program](docs/developers/packaging.md).
 
 ## What it does
 
