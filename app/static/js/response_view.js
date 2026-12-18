@@ -115,8 +115,8 @@ export class ResponseView {
         looks.length > 1 && Dom.select(looks, look, (value) => { this.look = value; this.draw(); }, { "aria-label": "Show as" }),
         Dom.h("span", { class: "type-name" }, type),
         isText && look !== "preview" && response.size > 0 && this.finder(look === "tree" ? this.tree : new TextSearch(view)),
-        look === "tree" && this.expander(),
         Dom.h("span", { class: "spacer" }),
+        look === "tree" && this.expander(),
         isText && Dom.button("Copy", () => Notices.attempt(async () => {
           await navigator.clipboard.writeText(response.body);
           Notices.show("Copied the response body.");
@@ -126,16 +126,17 @@ export class ResponseView {
       view);
   }
 
-  /** A box that opens or closes the whole tree; its label says which it does now. */
+  /** Opens or closes the whole tree; its text says what a click does next. */
   expander() {
-    const label = (expanded) => (expanded ? "Expand all" : "Collapse all");
-    const shown = Store.recall("tree-expanded", true);
-    const box = Dom.checkbox(label(shown), shown, (expanded) => {
+    const label = (expanded) => (expanded ? "Collapse" : "Expand");
+    let expanded = Store.recall("tree-expanded", true);
+    const button = Dom.button(label(expanded), () => {
+      expanded = !expanded;
       Store.remember("tree-expanded", expanded);
-      box.lastChild.textContent = label(expanded);
+      button.textContent = label(expanded);
       this.tree.toggleAll(expanded);
-    });
-    return box;
+    }, { class: "button quiet" });
+    return button;
   }
 
   preview(type, isImage) {

@@ -22,7 +22,7 @@ The preview of an HTML page runs no scripts. Pictures and styles with a relative
 ![The tree view, with a search for the word lamp](../assets/images/tree.png)
 
 - Click a line to open or close it.
-- The box next to **Find** opens or closes all lines. Ticked, it reads **Expand all** and every line is open; unticked, it reads **Collapse all** and only the top level shows. Plumbline remembers the choice, and each new response opens that way.
+- **Collapse** closes all lines so that only the top level shows, and **Expand** opens them all again. Plumbline remembers the choice, and each new response opens that way.
 - Right-click a line to copy its value or name, or to open or close everything inside it.
 - The arrow keys work too, see [keyboard shortcuts](shortcuts.md#in-the-tree).
 
