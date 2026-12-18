@@ -73,9 +73,10 @@ for i in "${!files[@]}"; do
     file="${files[$i]}"
     mkdir -p "$staging/$(dirname "$file")"
     PATTERN="${patterns[$i]}" perl -0777 -pe '
-        my $before = $_;
-        eval "\$_ =~ $ENV{PATTERN}; 1" or die $@;
-        $_ ne $before or die "The version was not found.\n";
+        # The number of replacements: a patch release leaves USER_AGENT as it is.
+        my $found = eval "\$_ =~ $ENV{PATTERN}";
+        die $@ if $@;
+        $found or die "The version was not found.\n";
     ' "$file" > "$staging/$file" || fail "The version was not found in $file."
 done
 for file in "${files[@]}"; do cat "$staging/$file" > "$file"; done
