@@ -6,7 +6,7 @@ Choose **Import** at the top of the sidebar, then paste the content, or choose o
 
 | Content | What you get |
 | --- | --- |
-| The URL of an OpenAPI document, or its JSON | [Collections with all requests of the API](openapi.md) |
+| The URL of an OpenAPI document, or its JSON or YAML | [Collections with all requests of the API](openapi.md) |
 | A collection from Postman (version 2.0 or 2.1) | A new collection |
 | An environment from Postman | A new environment |
 | A workspace file from Plumbline | One or more new workspaces |

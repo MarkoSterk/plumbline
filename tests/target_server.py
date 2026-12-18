@@ -3,6 +3,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import yaml
 from patera import HttpStatus
 
 from .open_api_document import OPEN_API_DOCUMENT
@@ -41,6 +42,9 @@ class TargetHandler(BaseHTTPRequestHandler):
         elif path == "/openapi/specs.json":
             document = json.dumps(OPEN_API_DOCUMENT).encode()
             self.answer(HttpStatus.OK, document, "application/json")
+        elif path == "/openapi/specs.yaml":
+            document = yaml.safe_dump(OPEN_API_DOCUMENT).encode()
+            self.answer(HttpStatus.OK, document, "application/yaml")
         elif path == "/login":
             data = json.dumps({"token": "t-123", "user": {"ids": [7, 8]}}).encode()
             cookie = ("Set-Cookie", "session=abc; Path=/")

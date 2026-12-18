@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 
 [[package]]
@@ -739,6 +739,7 @@ dependencies = [
     { name = "patera-database" },
     { name = "patera-desktop" },
     { name = "patera-migrate" },
+    { name = "pyyaml" },
 ]
 
 [package.dev-dependencies]
@@ -758,6 +759,7 @@ requires-dist = [
     { name = "patera-database", specifier = ">=0.18.3" },
     { name = "patera-desktop", specifier = ">=0.18.3" },
     { name = "patera-migrate", specifier = ">=0.18.3" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
 ]
 
 [package.metadata.requires-dev]

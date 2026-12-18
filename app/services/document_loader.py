@@ -45,7 +45,9 @@ class DocumentLoader(Service["App"]):
                 method="GET",
                 url=url,
                 display_url=url,
-                headers=[("Accept", "application/json, */*;q=0.5")],
+                headers=[
+                    ("Accept", "application/json, application/yaml;q=0.9, */*;q=0.5")
+                ],
                 options=RequestOptions(
                     timeout_seconds=self.TIMEOUT_SECONDS, use_cookies=False
                 ),

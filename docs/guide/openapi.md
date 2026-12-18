@@ -8,7 +8,7 @@ Many APIs describe themselves in an OpenAPI document. Plumbline turns it into re
 
 ![The Import dialog with the URL of an OpenAPI document](../assets/images/import.png)
 
-The document must be **JSON** and of **OpenAPI version 3**. YAML files and Swagger 2 documents cannot be read. Look for a link to a file such as `openapi.json` in the documentation of the API.
+The document can be **JSON** or **YAML**, and must be of **OpenAPI version 3**. Swagger 2 documents cannot be read. Look for a link to a file such as `openapi.json` or `openapi.yaml` in the documentation of the API.
 
 For an application made with [Patera](https://patera.markosterk.com), the address alone is enough, for example `http://localhost:4790`.
 
