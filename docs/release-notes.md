@@ -2,6 +2,12 @@
 
 What changed in each version of Plumbline, newest first. To update, or to go back to an older version, see [Install Plumbline](guide/install.md#update).
 
+## Unreleased
+
+### New
+
+- [OpenAPI documents](guide/openapi.md) in YAML can be imported too, by their URL, as a file or pasted.
+
 ## 0.2.1 <small>17 December 2026</small> { #0.2.1 }
 
 ### Fixed

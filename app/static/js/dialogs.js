@@ -83,7 +83,7 @@ export class Dialogs {
     return Dialogs.open("Import", (close) => {
       const area = Dom.h("textarea", { class: "code", rows: 10, spellcheck: false, "data-focus": true, placeholder: "http://localhost:4790/openapi/specs.json" });
       const file = Dom.h("input", {
-        type: "file", accept: ".json,.txt", hidden: true,
+        type: "file", accept: ".json,.yaml,.yml,.txt", hidden: true,
         onchange: async () => { if (file.files[0]) area.value = await file.files[0].text(); },
       });
       return {
@@ -96,7 +96,7 @@ export class Dialogs {
             area.value = await event.dataTransfer.files[0].text();
           },
         },
-        Dom.h("p", { class: "hint" }, "Paste the URL of an OpenAPI document to get a collection for each group of the API, with all its requests. A cURL command works too, and so do the contents of an OpenAPI document (JSON), of a collection or environment file in the Postman format, or of a workspace file. You can also drop or choose the file."),
+        Dom.h("p", { class: "hint" }, "Paste the URL of an OpenAPI document to get a collection for each group of the API, with all its requests. A cURL command works too, and so do the contents of an OpenAPI document (JSON or YAML), of a collection or environment file in the Postman format, or of a workspace file. You can also drop or choose the file."),
         area, Dom.h("span", {}, Dom.button("Choose file", () => file.click()), file)),
         actions: Dialogs.submitButton("Import"),
         submit: () => Notices.attempt(async () => close(await Api.post("imports", { workspace_id: store.workspaceId, content: area.value }))),

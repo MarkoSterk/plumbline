@@ -1,9 +1,11 @@
 import json
 
 import pytest
+from patera import HttpStatus
+
+from app.utils.document_text import DocumentText
 from app.utils.open_api_reader import OpenApiReader
 from app.utils.open_api_schemas import OpenApiSchemas
-from patera import HttpStatus
 
 from .api_steps import ApiSteps
 from .open_api_document import OPEN_API_DOCUMENT
@@ -38,7 +40,9 @@ async def test_importing_an_api_by_its_url(client, target):
     listing = found["List pets"]
     assert (listing["method"], listing["url"]) == ("GET", "{{base_url}}/pets")
     assert listing["auth"]["type"] == "inherit"
-    assert [(row["key"], row["value"], row["enabled"]) for row in listing["params"]] == [
+    assert [
+        (row["key"], row["value"], row["enabled"]) for row in listing["params"]
+    ] == [
         ("kind", "cat", True),
         ("page", "2", False),
     ]
@@ -98,7 +102,7 @@ async def test_importing_again_keeps_the_first_collections(client):
     ("path", "message"),
     [
         ("/missing", "status 404"),
-        ("/binary", "not a JSON file"),
+        ("/binary", "not a JSON or YAML file"),
         ("/echo", "not an OpenAPI document"),
     ],
 )
@@ -158,3 +162,102 @@ def test_documents_from_a_file_need_an_address():
 )
 def test_example_values(schema, example):
     assert OpenApiSchemas({}).example(schema) == example
+
+
+#: Written by hand, with the shortcuts that YAML allows and JSON does not.
+YAML_DOCUMENT = """\
+# A comment
+openapi: 3.1
+info:
+  title: Birthdays
+paths:
+  /people:
+    post:
+      summary: Add a person
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Ada
+              born: 2026-01-01
+              tags: [a, b]
+      responses:
+        201:
+          description: Added
+"""
+
+
+async def test_importing_an_api_in_yaml_by_its_url(client, target):
+    result = await ApiSteps.create(
+        client, "/api/imports", content=f"{target.url}/openapi/specs.yaml"
+    )
+    assert result["kind"] == "api" and result["name"] == "Pet store"
+    assert (result["collections"], result["requests"]) == (2, 5)
+    found = await drafts(client)
+    assert found["List pets"]["url"] == "{{base_url}}/pets"
+    assert json.loads(found["Add a pet"]["body"]["json_text"])["born"] == "2026-01-01"
+
+
+async def test_importing_a_pasted_api_in_yaml(client):
+    result = await ApiSteps.create(
+        client, "/api/imports", content="\ufeff" + YAML_DOCUMENT
+    )
+    assert (result["kind"], result["name"], result["requests"]) == (
+        "api",
+        "Birthdays",
+        1,
+    )
+    body = (await drafts(client))["Add a person"]["body"]
+    assert json.loads(body["json_text"]) == {
+        "name": "Ada",
+        "born": "2026-01-01",
+        "tags": ["a", "b"],
+    }
+
+
+@pytest.mark.parametrize(
+    ("content", "message"),
+    [
+        ("name: Pets\nvalues: []", "The YAML is not an OpenAPI document."),
+        ("swagger: '2.0'\npaths: {}", "version 3"),
+        ("just some words", "neither a cURL command, a URL nor a JSON or YAML"),
+        ("a: [b", "neither a cURL command, a URL nor a JSON or YAML"),
+    ],
+)
+async def test_yaml_that_cannot_be_imported(client, content, message):
+    response = await client.post(
+        "/api/imports", json={"content": content, "workspace_id": 1}
+    )
+    assert response.status_code == HttpStatus.UNPROCESSABLE_ENTITY
+    assert message in response.json()["detail"]
+
+
+def test_yaml_values_get_the_types_of_json():
+    content, kind = DocumentText.parse(
+        "responses:\n  200: ok\n  true: yes\n  ~: none\n"
+        "when: 2026-01-01T12:00:00Z\nraw: !!binary aGk=\nset: !!set {a}"
+    )
+    assert kind == DocumentText.YAML
+    assert content == {
+        "responses": {"200": "ok", "true": True, "null": "none"},
+        "when": "2026-01-01T12:00:00Z",
+        "raw": "aGk=",
+        "set": ["a"],
+    }
+    assert DocumentText.parse('{"openapi": "3.0.0"}')[1] == DocumentText.JSON
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "a: &a [*a]",
+        "\n".join(
+            ["l0: &l0 [x, x, x, x, x, x, x, x, x, x]"]
+            + [f"l{i}: &l{i} [{', '.join([f'*l{i - 1}'] * 10)}]" for i in range(1, 9)]
+        ),
+        "- a\n- b",
+    ],
+)
+def test_yaml_that_is_refused(text):
+    with pytest.raises(ValueError):
+        DocumentText.parse(text)

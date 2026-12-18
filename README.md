@@ -56,11 +56,11 @@ This packages the program and builds `dist/installer/PlumblineSetup-X.Y.Z.exe` f
 - **Import and export** of single collections and environments in the Postman v2.1 format.
 - **Export everything**: the Export button saves a whole workspace, or all of them, in one file. Importing it adds new workspaces and replaces nothing. This file is Plumbline's own format, so use the single exports for Postman.
 
-Not included: Postman's pre-request and test scripts (an import lists the ones it leaves out), OAuth 2 sign-in flows, WebSocket and gRPC, mock servers, OpenAPI documents in YAML or of version 2, and syncing or sharing.
+Not included: Postman's pre-request and test scripts (an import lists the ones it leaves out), OAuth 2 sign-in flows, WebSocket and gRPC, mock servers, OpenAPI documents of version 2, and syncing or sharing.
 
 ## Import an API from its OpenAPI document
 
-Choose **Import** and paste the URL of the document, for example `http://localhost:4790/openapi/specs.json`. For a Patera application the address alone, `http://localhost:4790`, is enough. The JSON file itself works too.
+Choose **Import** and paste the URL of the document, for example `http://localhost:4790/openapi/specs.json`. For a Patera application the address alone, `http://localhost:4790`, is enough. The file itself works too, in JSON or YAML.
 
 - Every group of the OpenAPI interface becomes a collection. Requests without a group go into a collection with the name of the API.
 - Each request gets its method, URL, query, headers and body (JSON, form, URL-encoded, text or file). Values come from the examples and defaults in the document, or else fit the type. Optional query parameters and headers are there but turned off. The types of the body fields are listed in the notes on the Options tab.

@@ -15,6 +15,7 @@ from app.schemas.transfer import ImportInput, ImportKind, ImportResult
 from app.schemas.variable import Variable
 from app.schemas.workspace import WorkspaceInput
 from app.utils.curl_command import CurlCommand
+from app.utils.document_text import DocumentText
 from app.utils.local_details import LocalDetails
 from app.utils.open_api_reader import OpenApiReader
 from app.utils.postman_reader import PostmanReader
@@ -56,13 +57,16 @@ class TransferService(Service["App"]):
         if DocumentLoader.is_address(text):
             text, address = await self.documents.load(text)
         try:
-            content = json.loads(text.removeprefix("﻿"))
+            content, kind = DocumentText.parse(text)
         except ValueError:
             raise InvalidImport(
-                f"{address} is not a JSON file."
+                f"{address} is not a JSON or YAML file."
                 if address
-                else "This is neither a cURL command, a URL nor a JSON file."
+                else "This is neither a cURL command, a URL nor a JSON or YAML file."
             ) from None
+        if kind == DocumentText.YAML and not OpenApiReader.is_document(content):
+            # Of the files that can be imported, only OpenAPI documents are YAML.
+            raise InvalidImport("The YAML is not an OpenAPI document.")
         try:
             if WorkspaceFile.is_workspaces(content):
                 return await self._import_workspaces(content)
