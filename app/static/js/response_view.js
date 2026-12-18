@@ -128,7 +128,7 @@ export class ResponseView {
 
   /** Opens or closes the whole tree; its text says what a click does next. */
   expander() {
-    const label = (expanded) => (expanded ? "Collapse" : "Expand");
+    const label = (expanded) => (expanded ? "Collapse All" : "Expand All");
     let expanded = Store.recall("tree-expanded", true);
     const button = Dom.button(label(expanded), () => {
       expanded = !expanded;
