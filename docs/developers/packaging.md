@@ -122,6 +122,19 @@ The dry run makes the checks and shows the commands, but pushes nothing.
 
 The tag starts the workflow **Release** on GitHub (`.github/workflows/release.yml`). It runs the tests, builds the Windows installer, the macOS app for Apple and Intel processors and the Linux program, each on its own machine, and creates the release `vX.Y.Z` with them, a file of their SHA-256 checksums, and the version's part of the release notes. Then it publishes the [documentation of the version](documentation.md#versions). Follow it on the **Actions** tab of the repository. If it fails, the tag stays: fix the cause, raise the version and release again.
 
+!!! note "If the build for Apple-chip Macs is missing"
+
+    GitHub often has too few Apple-chip Macs, and then that build waits long or fails. The release is made without it, and the run shows a warning. Build the disk image on a Mac with Apple chip and add it to the release with the [GitHub CLI](https://cli.github.com):
+
+    ```sh
+    git checkout vX.Y.Z
+    scripts/build.sh
+    gh release upload vX.Y.Z dist/installer/Plumbline-X.Y.Z-macos-arm64.dmg
+    git checkout main
+    ```
+
+    `SHA256SUMS.txt` in the release then has no checksum for it. The other builds must succeed, or there is no release.
+
 To try the builds of all systems before a release, open the workflow **Release** on the **Actions** tab and choose **Run workflow**. It only builds, and the builds are under **Artifacts** on the page of the run.
 
 Every version keeps its tag, release and builds, so users can [install an older one](../guide/install.md#use-an-older-version). Never delete or replace a release: raise the version instead. The download buttons of the [installation page](../guide/install.md) lead to the files of the release, so their names must not change.

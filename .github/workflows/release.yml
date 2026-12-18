@@ -44,14 +44,19 @@ jobs:
         include:
           - name: windows
             os: windows-latest
+          # GitHub is often short of Apple-chip Macs. When this build fails or
+          # gets no machine, the release is made without it: build the disk
+          # image on a Mac and add it, see docs/developers/packaging.md.
           - name: macos-arm64
             os: macos-latest
+            optional: true
           - name: macos-x86_64
             os: macos-15-intel
           # The oldest Ubuntu: the program needs a Linux at least as new as the one it was built on.
           - name: linux-x86_64
             os: ubuntu-22.04
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.optional || false }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
@@ -108,6 +113,9 @@ jobs:
           scripts/release-notes.sh "$version" > dist/release-notes.md
           (cd dist/installer && sha256sum -- * > SHA256SUMS.txt)
           ls -l dist/installer
+          if ! ls dist/installer/*-macos-arm64.dmg > /dev/null 2>&1; then
+            echo "::warning::The release has no build for Apple-chip Macs. Add it: scripts/build.sh, then gh release upload $GITHUB_REF_NAME dist/installer/Plumbline-$version-macos-arm64.dmg"
+          fi
           gh release create "$GITHUB_REF_NAME" dist/installer/* \
             --verify-tag --title "Plumbline $version" --notes-file dist/release-notes.md
 
