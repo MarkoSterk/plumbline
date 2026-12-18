@@ -14,7 +14,7 @@
         <meta name="author" content="Marko Šterk">
       
       
-        <link rel="canonical" href="https://plumbline.markosterk.com/0.3.0/developers/packaging/">
+        <link rel="canonical" href="https://plumbline.markosterk.com/0.3.1/developers/packaging/">
       
       
       
@@ -1886,6 +1886,16 @@ scripts/release.sh
 </table>
 <p>The dry run makes the checks and shows the commands, but pushes nothing.</p>
 <p>The tag starts the workflow <strong>Release</strong> on GitHub (<code>.github/workflows/release.yml</code>). It runs the tests, builds the Windows installer, the macOS app for Apple and Intel processors and the Linux program, each on its own machine, and creates the release <code>vX.Y.Z</code> with them, a file of their SHA-256 checksums, and the version's part of the release notes. Then it publishes the <a href="../documentation/#versions">documentation of the version</a>. Follow it on the <strong>Actions</strong> tab of the repository. If it fails, the tag stays: fix the cause, raise the version and release again.</p>
+<div class="admonition note">
+<p class="admonition-title">If the build for Apple-chip Macs is missing</p>
+<p>GitHub often has too few Apple-chip Macs, and then that build waits long or fails. The release is made without it, and the run shows a warning. Build the disk image on a Mac with Apple chip and add it to the release with the <a href="https://cli.github.com">GitHub CLI</a>:</p>
+<div class="language-sh highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>vX.Y.Z
+scripts/build.sh
+gh<span class="w"> </span>release<span class="w"> </span>upload<span class="w"> </span>vX.Y.Z<span class="w"> </span>dist/installer/Plumbline-X.Y.Z-macos-arm64.dmg
+git<span class="w"> </span>checkout<span class="w"> </span>main
+</code></pre></div>
+<p><code>SHA256SUMS.txt</code> in the release then has no checksum for it. The other builds must succeed, or there is no release.</p>
+</div>
 <p>To try the builds of all systems before a release, open the workflow <strong>Release</strong> on the <strong>Actions</strong> tab and choose <strong>Run workflow</strong>. It only builds, and the builds are under <strong>Artifacts</strong> on the page of the run.</p>
 <p>Every version keeps its tag, release and builds, so users can <a href="../../guide/install/#use-an-older-version">install an older one</a>. Never delete or replace a release: raise the version instead. The download buttons of the <a href="../../guide/install/">installation page</a> lead to the files of the release, so their names must not change.</p>
 <div class="admonition tip">
